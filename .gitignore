@@ -1,0 +1,12 @@
+# Secrets & Credentials
+*.json
+!package.json
+!manifest.json
+*.pickle
+*.env
+*.key
+.DS_Store
+
+# Large raw video files (keep audio/images)
+*.mp4
+*.mov

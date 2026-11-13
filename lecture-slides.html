@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現代公民社會與法律經濟｜全螢幕演講簡報投影模式</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      background: #050814;
+      color: #f1f5f9;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    /* Top Bar */
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(5,8,20,0.85) 0%, transparent 100%);
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    body:hover .top-bar { opacity: 1; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: rgba(30,41,59,0.7);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.2);
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { color: #fff; background: rgba(59,130,246,0.3); border-color: #60a5fa; }
+    .slide-title-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .top-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      background: rgba(30,41,59,0.7);
+      color: #cbd5e1;
+      border: 1px solid rgba(148,163,184,0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover, .action-btn.active { color: #fff; background: #2563eb; border-color: #60a5fa; }
+
+    /* Slide Stage */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #02040a;
+    }
+    .slide-wrapper {
+      position: relative;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    /* Nav Buttons (Overlay on hover) */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 56px;
+      height: 80px;
+      background: rgba(15,23,42,0.45);
+      border: 1px solid rgba(148,163,184,0.2);
+      color: #fff;
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 40;
+      border-radius: 12px;
+      opacity: 0;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+    .nav-arrow.prev { left: 16px; }
+    .nav-arrow.next { right: 16px; }
+    body:hover .nav-arrow { opacity: 0.75; }
+    .nav-arrow:hover { opacity: 1 !important; background: rgba(37,99,235,0.7); transform: translateY(-50%) scale(1.05); }
+
+    /* Bottom Info & Progress */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 48px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(0deg, rgba(5,8,20,0.85) 0%, transparent 100%);
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    body:hover .bottom-bar { opacity: 1; }
+    .counter-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(15,23,42,0.8);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .keyboard-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    .progress-track {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(30,41,59,0.5);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa, #fbbf24);
+      width: 0%;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Thumbnail Overview Drawer */
+    .overview-drawer {
+      position: fixed;
+      bottom: -320px;
+      left: 0; right: 0;
+      height: 280px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(59,130,246,0.3);
+      padding: 16px 24px;
+      z-index: 100;
+      transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .overview-drawer.open { bottom: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .drawer-title { font-size: 0.95rem; font-weight: 700; color: #93c5fd; }
+    .drawer-close { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; }
+    .thumb-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .thumb-item {
+      flex: 0 0 180px;
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .thumb-item:hover { transform: translateY(-4px); border-color: #3b82f6; }
+    .thumb-item.active { border-color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,0.4); }
+    .thumb-item img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .thumb-num {
+      position: absolute;
+      bottom: 4px; right: 6px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Speaker Notes Panel */
+    .notes-drawer {
+      position: fixed;
+      top: 60px; right: -420px;
+      width: 400px;
+      max-height: calc(100vh - 120px);
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 16px;
+      padding: 20px;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .notes-drawer.open { right: 24px; }
+    .notes-header {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fbbf24;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .notes-body {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .notes-body strong { color: #60a5fa; }
+    .notes-body ul { padding-left: 20px; margin-top: 8px; }
+    .notes-body li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <a href="index.html" class="back-btn">← 返回公民教學駕駛艙</a>
+    <div class="slide-title-header" id="header-title">現代公民社會與法律經濟・演講簡報</div>
+    <div class="top-actions">
+      <button class="action-btn" id="btn-notes" onclick="toggleNotes()">📝 備課提詞 (S)</button>
+      <button class="action-btn" id="btn-overview" onclick="toggleOverview()">📑 章節總覽 (M)</button>
+      <button class="action-btn" id="btn-fs" onclick="toggleFullscreen()">⛶ 全螢幕 (F)</button>
+    </div>
+  </header>
+
+  <!-- Slide Stage -->
+  <main class="stage" onclick="handleStageClick(event)">
+    <button class="nav-arrow prev" onclick="prevSlide(event)" title="上一頁 (←)">‹</button>
+    <div class="slide-wrapper">
+      <img src="assets/slides/slide_01.webp" alt="Slide" class="slide-img" id="main-slide">
+    </div>
+    <button class="nav-arrow next" onclick="nextSlide(event)" title="下一頁 (→ / 空白鍵)">›</button>
+  </main>
+
+  <!-- Bottom Bar -->
+  <footer class="bottom-bar">
+    <div class="counter-badge" id="slide-counter">01 / 15</div>
+    <div class="keyboard-hint">支援鍵盤：← → 翻頁 · 空白鍵前進 · F 全螢幕 · M 縮圖 · S 提詞</div>
+    <div style="font-size:0.85rem;color:#94a3b8;">主講導師：顏老師</div>
+  </footer>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Thumbnails Overview Drawer -->
+  <div class="overview-drawer" id="overview-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">📑 投影片快速跳轉（共 15 頁）</span>
+      <button class="drawer-close" onclick="toggleOverview()">✕</button>
+    </div>
+    <div class="thumb-strip" id="thumb-strip"></div>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <div class="notes-drawer" id="notes-drawer">
+    <div class="notes-header">
+      <span id="notes-title">📝 課堂導引提詞</span>
+      <button class="drawer-close" onclick="toggleNotes()">✕</button>
+    </div>
+    <div class="notes-body" id="notes-content"></div>
+  </div>
+
+  <script>
+    const TOTAL_SLIDES = 15;
+    let currentSlide = 1;
+
+    // Speaker notes for each slide
+    const SLIDE_NOTES = {
+      1: "<strong>【封面引言】</strong><br>・歡迎同學來到現代公民社會與法律經濟課堂。<br>・核心問題：我們每天都在進行無形的社會契約簽署，公民課到底如何守護你的每一天？",
+      2: "<strong>【暖身問題：國民 vs 公民】</strong><br>・拋出思考：大家從出生就是國民，但何時才能真正被稱為『公民』？<br>・引出 18 歲（公投）與 20 歲（選舉）的法定年齡差異與權利落差。",
+      3: "<strong>【核心價值：人性尊嚴】</strong><br>・康德哲學名言：人是主體，絕不能被當作達成他人目的的『工具』。<br>・對照生活實例：非法童工、被歧視者；弱勢保障不是施捨，而是維持作為人的完整性。",
+      4: "<strong>【社會倫理：從五倫到第六倫】</strong><br>・傳統五倫（熟人私德）vs 現代第六倫（對陌生公眾的公德心）。<br>・在數位科技時代，媒體識讀與不隨意轉發未查證假訊息，就是第六倫的核心展現！",
+      5: "<strong>【性別平權與多元文化】</strong><br>・區分『生理性別』與『社會性別』。<br>・打破職場玻璃天花板與性別刻板印象。<br>・介紹《性平三法》架構：教育法、工作法、防治法。",
+      6: "<strong>【民主國家組成與憲政基石】</strong><br>・國家四要素：人民、領土、政府、主權。<br>・憲法是國家的最高法律，所有法律與命令抵觸憲法者無效。",
+      7: "<strong>【五權分立核心：權力的防火牆】</strong><br>・艾克頓爵士名言：『權力使人腐化，絕對的權力使人絕對的腐化』。<br>・孫中山五權憲法：行政、立法、司法、考試、監察分工互衡。",
+      8: "<strong>【行政院與立法院的互動制衡】</strong><br>・行政院是國家政策執行者，立法院是民意代表與法規預算審查者。<br>・立法院 113 席立委席次（單一選區兩票制）及質詢、覆議、不信任案機制。",
+      9: "<strong>【司法正義與憲法法庭】</strong><br>・司法院大法官組成憲法法庭，審理裁判憲法審查。<br>・司法獨立審判是民主法治最後一道防線，不受任何外力干涉。",
+      10: "<strong>【考試院與監察院的獨立價值】</strong><br>・考試院：獨立把關國家文官考試，杜絕政黨濫用私人的分贓制度。<br>・監察院：糾正行政疏失、彈劾違法官員，審計部審核決算。",
+      11: "<strong>【生活中的民法守護：家庭與親屬】</strong><br>・法律上的三大親屬：自然與法定血親、配偶、姻親。<br>・澄清迷思：『親家』並非法律上的親屬關係。",
+      12: "<strong>【婚姻與平權保障】</strong><br>・夫妻財產制與法定剩餘財產差額分配請求權。<br>・家庭暴力的法律防護傘：《家庭暴力防治法》民事保護令保護機制。",
+      13: "<strong>【兒少權利與保護網絡】</strong><br>・《兒童及少年福利與權益保障法》對身心發展的特別保護。<br>・少年事件處理法：以輔導教育重於刑罰處罰，保護健全自我成長。",
+      14: "<strong>【全球化挑戰與世界公民素養】</strong><br>・全球經貿互賴、環境氣候變遷與數位人權跨國界議題。<br>・具備本土關懷，同時拓展全球視野的世界公民意識。",
+      15: "<strong>【結語與行動實踐】</strong><br>・公民不是背誦條文，而是一輩子行使思辨與維護正義的能力。<br>・引導同學前往駕駛艙進行價值天秤思辨與五院任務挑戰！"
+    };
+
+    // Initialize Thumbnail Strip
+    const thumbStrip = document.getElementById('thumb-strip');
+    for (let i = 1; i <= TOTAL_SLIDES; i++) {
+      const pad = String(i).padStart(2, '0');
+      const div = document.createElement('div');
+      div.className = `thumb-item ${i === 1 ? 'active' : ''}`;
+      div.id = `thumb-${i}`;
+      div.onclick = () => goToSlide(i);
+      div.innerHTML = `
+        <img src="assets/slides/slide_${pad}_thumb.webp" alt="Slide ${i}" loading="lazy">
+        <span class="thumb-num">${i}</span>
+      `;
+      thumbStrip.appendChild(div);
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > TOTAL_SLIDES) return;
+      currentSlide = n;
+      const pad = String(n).padStart(2, '0');
+      const img = document.getElementById('main-slide');
+      img.style.opacity = '0.5';
+      setTimeout(() => {
+        img.src = `assets/slides/slide_${pad}.webp`;
+        img.style.opacity = '1';
+      }, 50);
+
+      document.getElementById('slide-counter').textContent = `${pad} / ${String(TOTAL_SLIDES).padStart(2, '0')}`;
+      document.getElementById('progress-fill').style.width = `${((n) / TOTAL_SLIDES) * 100}%`;
+
+      // Update active thumbnail
+      document.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('active'));
+      const activeThumb = document.getElementById(`thumb-${n}`);
+      if (activeThumb) {
+        activeThumb.classList.add('active');
+        activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      // Update speaker notes
+      document.getElementById('notes-title').innerHTML = `📝 第 ${n} 頁 課堂導引提詞`;
+      document.getElementById('notes-content').innerHTML = SLIDE_NOTES[n] || "本頁暫無特別備課提詞。";
+    }
+
+    function nextSlide(e) {
+      if (e) e.stopPropagation();
+      if (currentSlide < TOTAL_SLIDES) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide(e) {
+      if (e) e.stopPropagation();
+      if (currentSlide > 1) goToSlide(currentSlide - 1);
+    }
+
+    function handleStageClick(e) {
+      const clickX = e.clientX;
+      const screenW = window.innerWidth;
+      if (clickX > screenW * 0.6) nextSlide();
+      else if (clickX < screenW * 0.4) prevSlide();
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(TOTAL_SLIDES);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 'm') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 's') {
+        toggleNotes();
+      } else if (e.key === 'Escape') {
+        document.getElementById('overview-drawer').classList.remove('open');
+        document.getElementById('notes-drawer').classList.remove('open');
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleOverview() {
+      const drawer = document.getElementById('overview-drawer');
+      drawer.classList.toggle('open');
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notes-drawer');
+      drawer.classList.toggle('open');
+    }
+
+    // Init first slide
+    goToSlide(1);
+  </script>
+</body>
+</html>

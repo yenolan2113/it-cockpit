@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現代公民社會與法律經濟｜中學生公民與社會科教學駕駛艙</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="中學生公民與社會科互動教學駕駛艙：結合人性尊嚴、五權分立制度、民法親屬平權，提供全螢幕演講簡報模式、思辨天秤、課堂抽籤器與計時器。">
+  <meta property="og:title" content="現代公民社會與法律經濟｜中學生公民與社會科教學駕駛艙">
+  <meta property="og:description" content="互動思辨 × 投影簡報 × 課堂抽籤器 × 素養測驗。主講導師：顏老師。">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #0a0f1d;
+      --bg-card: #131b2e;
+      --bg-card-hover: #1c2742;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --border-color: rgba(59, 130, 246, 0.2);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-glow: 0 4px 20px rgba(59, 130, 246, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -10vw;
+      left: 10vw;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -10vw;
+      right: 5vw;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 64px;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 32px;
+      z-index: 300;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .nav-brand img { width: 32px; height: 32px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--accent-cyan); }
+    .nav-cta {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(37, 99, 235, 0.5); }
+
+    /* Container Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 58, 138, 0.4);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 40%, #93c5fd 80%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+    .hero-teacher-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 22px;
+      border-radius: 999px;
+      margin-bottom: 36px;
+    }
+    .teacher-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      border: 2px solid #60a5fa;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn-hero {
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(251, 191, 36, 0.5);
+    }
+    .btn-hero-secondary {
+      background: var(--bg-card);
+      color: #fff;
+      border: 1px solid var(--border-color);
+    }
+    .btn-hero-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: #60a5fa;
+      transform: translateY(-3px);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin: 80px 0 40px;
+    }
+    .section-tag {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 10px auto 0;
+    }
+
+    /* Slide Deck Player Section */
+    .player-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-glow);
+    }
+    .player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #02040a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .player-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .player-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 64px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s;
+    }
+    .player-nav-btn.prev { left: 16px; }
+    .player-nav-btn.next { right: 16px; }
+    .player-nav-btn:hover { background: var(--accent-blue); transform: translateY(-50%) scale(1.08); }
+    
+    /* Dedicated Fullscreen Button */
+    .slide-fs-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      z-index: 10;
+      transition: all 0.2s;
+    }
+    .slide-fs-btn:hover { background: #fbbf24; color: #0f172a; transform: scale(1.05); }
+
+    .player-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding: 0 6px;
+    }
+    .player-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .player-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 14px 0 6px;
+    }
+    .player-thumb-item {
+      flex: 0 0 120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all 0.2s;
+    }
+    .player-thumb-item:hover, .player-thumb-item.active { opacity: 1; border-color: var(--accent-gold); }
+    .player-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Fullscreen Modal View */
+    #slide-fs {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: #000;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    #slide-fs.show { display: flex; }
+    #slide-fs-img { max-width: 100vw; max-height: 100vh; object-fit: contain; }
+    .fs-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      color: #fff;
+      font-size: 2.2rem;
+      background: none; border: none;
+      cursor: pointer;
+      z-index: 10000;
+    }
+    .fs-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px; height: 90px;
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 2.4rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .fs-nav.prev { left: 24px; }
+    .fs-nav.next { right: 24px; }
+    .fs-counter {
+      position: absolute;
+      bottom: 24px;
+      background: rgba(15,23,42,0.8);
+      color: #93c5fd;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    /* Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .modules-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+    }
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .module-card:hover {
+      transform: translateY(-5px);
+      border-color: #60a5fa;
+      box-shadow: 0 12px 30px rgba(37,99,235,0.2);
+    }
+    .module-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+    .badge-gold { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .badge-emerald { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .module-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .module-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .module-list {
+      list-style: none;
+      border-top: 1px solid rgba(148,163,184,0.15);
+      padding-top: 16px;
+      margin-bottom: 20px;
+    }
+    .module-list li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .module-list li::before {
+      content: '✔';
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Interactive Activities Tabs & Cards */
+    .activity-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-top: 32px;
+    }
+    .activity-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(148,163,184,0.15);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: #fff; background: #2563eb; }
+
+    .activity-pane { display: none; }
+    .activity-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Activity A: Debate Scale */
+    .scale-box {
+      text-align: center;
+      padding: 24px;
+      background: #0d1424;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(59,130,246,0.25);
+    }
+    .scale-beam-container {
+      width: 320px;
+      height: 120px;
+      margin: 20px auto;
+      position: relative;
+    }
+    .scale-fulcrum {
+      width: 0; height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 35px solid #64748b;
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+    }
+    .scale-beam {
+      width: 280px;
+      height: 8px;
+      background: #94a3b8;
+      border-radius: 4px;
+      position: absolute;
+      bottom: 35px; left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .scale-pan {
+      position: absolute;
+      top: -30px;
+      width: 50px; height: 30px;
+      background: var(--accent-gold);
+      border-radius: 0 0 25px 25px;
+    }
+    .scale-pan.left { left: 10px; }
+    .scale-pan.right { right: 10px; }
+    .scale-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .choice-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s;
+    }
+    .choice-card:hover { border-color: #60a5fa; transform: translateY(-3px); }
+    .choice-card.selected { border-color: var(--accent-gold); background: rgba(251,191,36,0.08); }
+    .scale-analysis {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: rgba(30,41,59,0.7);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      text-align: left;
+      border-left: 4px solid var(--accent-cyan);
+    }
+
+    /* Activity B: Matching Game */
+    .match-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .match-item {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f1f5f9;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .match-item:hover { background: #334155; }
+    .match-item.selected { background: #2563eb; border-color: #60a5fa; transform: scale(1.04); }
+    .match-item.matched { background: rgba(16,185,129,0.2); border-color: #10b981; color: #6ee7b7; pointer-events: none; }
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 800px) {
+      .targets-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .target-slot {
+      background: #0f172a;
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 16px 12px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .target-slot:hover { border-color: #38bdf8; background: rgba(56,189,248,0.04); }
+    .target-title { font-weight: 700; color: #93c5fd; margin-bottom: 10px; }
+    .dropped-items { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .dropped-chip {
+      background: rgba(37,99,235,0.4);
+      border: 1px solid #3b82f6;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Activity C: Quiz */
+    .quiz-question-box {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .q-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .q-options { display: flex; flex-direction: column; gap: 10px; }
+    .q-opt {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 12px 18px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .q-opt:hover { background: #334155; }
+    .q-opt.correct { background: rgba(16,185,129,0.2) !important; border-color: #10b981 !important; color: #a7f3d0 !important; font-weight: 700; }
+    .q-opt.wrong { background: rgba(244,63,94,0.2) !important; border-color: #f43f5e !important; color: #fecdd3 !important; }
+    .q-expl {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: rgba(30,58,138,0.3);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #bfdbfe;
+      display: none;
+    }
+
+    /* Activity D: Audio Podcast */
+    .audio-card {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .audio-art {
+      width: 140px;
+      height: 140px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(59,130,246,0.3);
+    }
+    .audio-details { flex-grow: 1; }
+    .audio-details h3 { font-size: 1.3rem; margin-bottom: 8px; color: #fff; }
+    .audio-details p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+    audio { width: 100%; border-radius: 8px; outline: none; }
+
+    /* Floating Tool Dock & Floating Panel (z-index: 400) */
+    .float-dock {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 400;
+    }
+    .dock-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #1e293b;
+      color: #fff;
+      border: 2px solid var(--accent-blue);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dock-btn:hover {
+      transform: scale(1.12);
+      background: var(--accent-blue);
+      box-shadow: 0 6px 22px rgba(59,130,246,0.5);
+    }
+
+    /* Floating Modal Panels */
+    .float-panel {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      width: 340px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+      z-index: 420;
+    }
+    .float-panel.show { display: block; animation: popup 0.25s ease; }
+    @keyframes popup { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .panel-header h4 { font-size: 1.05rem; font-weight: 700; color: #93c5fd; }
+    .panel-close { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; }
+
+    /* Lottery specific */
+    .lottery-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #02040a;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 2px solid rgba(251,191,36,0.3);
+    }
+    .lottery-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      border: none;
+      border-radius: 8px;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lottery-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+    /* Timer specific */
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .timer-presets {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .timer-chip {
+      flex: 1;
+      padding: 6px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .timer-chip:hover { background: #334155; }
+    .timer-actions { display: flex; gap: 10px; }
+    .timer-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .timer-btn.start { background: #10b981; color: #fff; }
+    .timer-btn.reset { background: #475569; color: #fff; }
+
+    /* Canvas Drawing Overlay (z-index: 450) */
+    #draw-canvas {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 450;
+      cursor: crosshair;
+    }
+    #draw-canvas.active { display: block; }
+    .draw-toolbar {
+      display: none;
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15,23,42,0.92);
+      border: 1px solid var(--accent-blue);
+      border-radius: 999px;
+      padding: 8px 20px;
+      gap: 14px;
+      align-items: center;
+      z-index: 460;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .draw-toolbar.active { display: flex; }
+    .color-dot {
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;
+    }
+    .color-dot.active { border-color: #fff; transform: scale(1.2); }
+    .tool-icon-btn {
+      background: none; border: none; color: #cbd5e1; font-size: 1.1rem; cursor: pointer; padding: 4px 8px;
+    }
+    .tool-icon-btn:hover { color: #fff; }
+
+    /* Teacher Mode Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 500;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 90%;
+      max-width: 600px;
+      padding: 32px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-card h3 { font-size: 1.4rem; color: var(--accent-gold); margin-bottom: 12px; }
+    .pw-input {
+      width: 100%;
+      padding: 12px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1.05rem;
+      margin: 14px 0;
+      outline: none;
+    }
+    .pw-btn {
+      padding: 10px 24px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      margin-top: 100px;
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: #070a14;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <img src="favicon.svg" alt="Civics Icon">
+      <span>現代公民教學駕駛艙</span>
+    </a>
+    <div class="nav-links">
+      <a href="#slides" class="nav-link">授課簡報</a>
+      <a href="#modules" class="nav-link">知識單元</a>
+      <a href="#activities" class="nav-link">課堂思辨</a>
+      <a href="#podcast" class="nav-link">公民隨身聽</a>
+      <button onclick="openTeacherModal()" class="nav-link" style="background:none;border:none;cursor:pointer;font-family:inherit;">🔐 教師模式</button>
+      <a href="lecture-slides.html" class="nav-cta">🎬 投影簡報模式</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-badge">⚖️ 108 課綱中學生公民與社會科核心素養</div>
+    <h1 class="hero-title">現代公民社會與法律經濟</h1>
+    <p class="hero-subtitle">
+      從日常身分的「國民 vs 公民」、國家五權分立制度防火牆，到生活中的民法親屬與權利義務保障，開啟思辨與參與的探究之旅。
+    </p>
+    <div class="hero-teacher-card">
+      <div class="teacher-avatar">顏</div>
+      <div style="text-align:left;">
+        <div style="font-weight:700;color:#fff;">主講導師：顏老師 (Teacher Yen)</div>
+        <div style="font-size:0.85rem;color:#94a3b8;">中學生公民思辨與法政跨領域教學</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="lecture-slides.html" class="btn-hero btn-hero-primary">
+        🎬 進入全螢幕演講簡報投影模式
+      </a>
+      <a href="#activities" class="btn-hero btn-hero-secondary">
+        ⚖️ 進入課堂思辨天秤與挑戰
+      </a>
+    </div>
+  </section>
+
+  <!-- Slide Deck Section -->
+  <section class="container" id="slides" style="margin-top: 40px;">
+    <div class="section-header">
+      <div class="section-tag">Presentation Viewer</div>
+      <h2 class="section-title">課堂核心授課簡報（15 頁）</h2>
+      <p class="section-desc">由 NotebookLM 深度產製之 Concentric Citizenship 完整投影片，可直接於下方預覽或進入全螢幕投影。</p>
+    </div>
+
+    <div class="player-card">
+      <div class="player-stage">
+        <button class="slide-fs-btn" onclick="openFullscreenSlide()">⛶ 全螢幕放大檢視</button>
+        <button class="player-nav-btn prev" onclick="deckPrev()">‹</button>
+        <img src="assets/slides/slide_01.webp" alt="Slide" id="deck-current-img">
+        <button class="player-nav-btn next" onclick="deckNext()">›</button>
+      </div>
+
+      <div class="player-controls">
+        <div class="player-counter" id="deck-counter">01 / 15</div>
+        <div style="font-size:0.9rem;color:#94a3b8;">支援左右點擊換頁 · 點選下方縮圖快速跳轉</div>
+        <a href="lecture-slides.html" style="color:#60a5fa;text-decoration:none;font-weight:600;font-size:0.9rem;">
+          進入全螢幕簡報模式 →
+        </a>
+      </div>
+
+      <div class="player-thumbs" id="deck-thumbs-bar"></div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Slide Overlay (Adheres to SKILL.md strict rules) -->
+  <div id="slide-fs">
+    <button class="fs-close" onclick="closeFullscreenSlide()">✕</button>
+    <div class="fs-nav prev" onclick="deckPrev()">‹</div>
+    <img src="assets/slides/slide_01.webp" alt="Full Slide" id="slide-fs-img">
+    <div class="fs-nav next" onclick="deckNext()">›</div>
+    <div class="fs-counter" id="fs-counter">01 / 15</div>
+  </div>
+
+  <!-- Interactive Activities Section -->
+  <section class="container" id="activities">
+    <div class="section-header">
+      <div class="section-tag">Interactive Classroom Lab</div>
+      <h2 class="section-title">四大課堂探究思辨活動</h2>
+      <p class="section-desc">透過即時表態天秤、五院權力指派與素養情境闖關，把抽象條文轉化為思辨能力。</p>
+    </div>
+
+    <div class="activity-container">
+      <div class="activity-tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">⚖️ 價值思辨天秤</button>
+        <button class="tab-btn" onclick="switchTab(1)">🏛️ 五院國家隊分類賽</button>
+        <button class="tab-btn" onclick="switchTab(2)">📝 公民素養大挑戰</button>
+        <button class="tab-btn" onclick="switchTab(3)">🎙️ 公民隨身聽電台</button>
+      </div>
+
+      <!-- Pane 0: Debate Scale -->
+      <div class="activity-pane active" id="pane-0">
+        <div class="scale-box">
+          <h3 style="color:#fff;font-size:1.3rem;margin-bottom:8px;">公民價值天秤：18 歲的「兩歲落差」思辨</h3>
+          <p style="color:#94a3b8;font-size:0.95rem;">
+            根據法律，18歲具有公民投票權，但必須年滿 20 歲才能選總統或立委。你認為這項設計合理嗎？
+          </p>
+
+          <div class="scale-beam-container">
+            <div class="scale-beam" id="scale-beam">
+              <div class="scale-pan left"></div>
+              <div class="scale-pan right"></div>
+            </div>
+            <div class="scale-fulcrum"></div>
+          </div>
+
+          <div class="scale-choices">
+            <div class="choice-card" id="choice-a" onclick="voteScale('A')">
+              <h4 style="color:#60a5fa;margin-bottom:6px;">🅰️ 支持「階梯式成熟論」</h4>
+              <p style="font-size:0.9rem;color:#cbd5e1;">重大政策複決（事）可廣納青年聲音；但選出國家元首（人）牽涉更複雜的人格判斷與政治閱歷，設 20 歲門檻具漸進防禦意義。</p>
+            </div>
+            <div class="choice-card" id="choice-b" onclick="voteScale('B')">
+              <h4 style="color:#fbbf24;margin-bottom:6px;">🅱️ 主張「權利義務一致論」</h4>
+              <p style="font-size:0.9rem;color:#cbd5e1;">民法已修法 18 歲成年（可簽契約、負完全刑責），既然已有義務且能公投決定百億重大政策，選舉公職人員的權利不應再受限制。</p>
+            </div>
+          </div>
+
+          <div class="scale-analysis" id="scale-analysis" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Pane 1: Powers Matching Game -->
+      <div class="activity-pane" id="pane-1">
+        <div style="margin-bottom:16px;">
+          <h3 style="color:#fff;font-size:1.25rem;">任務指派：將國家關鍵職責指派給正確的院別</h3>
+          <p style="color:#94a3b8;font-size:0.9rem;">點擊上方待指派的「國家事件任務」，再點擊下方的「權力機關」完成配對：</p>
+        </div>
+
+        <div class="match-pool" id="match-pool"></div>
+
+        <div class="targets-grid" id="targets-grid">
+          <div class="target-slot" onclick="dropToTarget('行政院')">
+            <div class="target-title">行政院</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-bottom:8px;">政策執行與提出預算</div>
+            <div class="dropped-items" id="slot-行政院"></div>
+          </div>
+          <div class="target-slot" onclick="dropToTarget('立法院')">
+            <div class="target-title">立法院</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-bottom:8px;">法律審議與監督質詢</div>
+            <div class="dropped-items" id="slot-立法院"></div>
+          </div>
+          <div class="target-slot" onclick="dropToTarget('司法院')">
+            <div class="target-title">司法院</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-bottom:8px;">公正審判與憲法審查</div>
+            <div class="dropped-items" id="slot-司法院"></div>
+          </div>
+          <div class="target-slot" onclick="dropToTarget('考試院')">
+            <div class="target-title">考試院</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-bottom:8px;">考選人才與杜絕分贓</div>
+            <div class="dropped-items" id="slot-考試院"></div>
+          </div>
+          <div class="target-slot" onclick="dropToTarget('監察院')">
+            <div class="target-title">監察院</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-bottom:8px;">糾舉彈劾與審計決算</div>
+            <div class="dropped-items" id="slot-監察院"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Quiz -->
+      <div class="activity-pane" id="pane-2">
+        <div id="quiz-container"></div>
+      </div>
+
+      <!-- Pane 3: Audio Podcast -->
+      <div class="activity-pane" id="pane-3">
+        <div class="audio-card">
+          <div class="audio-art">🎙️</div>
+          <div class="audio-details">
+            <h3>尊嚴改寫權力地圖：從日常生活看現代法政精神</h3>
+            <p>由 NotebookLM 深度研析講義產製之雙人對談 Podcast 廣播，以生活情境帶入康德人性尊嚴哲學、公私德第六倫與憲政體系守護。</p>
+            <audio controls src="assets/audio/podcast.m4a">您的瀏覽器不支援音訊標籤。</audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Modules Section -->
+  <section class="container" id="modules">
+    <div class="section-header">
+      <div class="section-tag">Core Curriculum</div>
+      <h2 class="section-title">三大核心講義知識庫</h2>
+      <p class="section-desc">彙整講義精華與重要法律觀念，課堂重點一目了然。</p>
+    </div>
+
+    <div class="modules-grid">
+      <!-- Card 1 -->
+      <div class="module-card">
+        <div class="module-icon-badge badge-blue">⚖️</div>
+        <h3 class="module-title">單元一：現代公民德性與人性尊嚴</h3>
+        <p class="module-desc">探討身分定義與尊嚴核心，從私德五倫昇華到面對陌生社會的第六倫。</p>
+        <ul class="module-list">
+          <li><strong>國民 vs 公民</strong>：出生即為國民；年滿 18 歲具公投權、20 歲具選舉權。</li>
+          <li><strong>人性尊嚴</strong>：人是主體而非工具；弱勢保障非施捨，而是維持做人的完整性。</li>
+          <li><strong>第六倫守則</strong>：在數位資訊時代，媒體識讀與不傳假訊息是現代必備公德心。</li>
+          <li><strong>性平三法分工</strong>：校園防護（性平教育法）、職場保障（性平工作法）、公共場所（性騷擾防治法）。</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="module-card">
+        <div class="module-icon-badge badge-gold">🏛️</div>
+        <h3 class="module-title">單元二：五權分立與國家權力防火牆</h3>
+        <p class="module-desc">「權力使人腐化，絕對的權力使人絕對腐化」—剖析憲政制衡機制。</p>
+        <ul class="module-list">
+          <li><strong>行政與立法</strong>：行政院為政策執行者；立法院 113 席立委（單一選區兩票制）監督審查。</li>
+          <li><strong>司法最後防線</strong>：司法院大法官組成憲法法庭，審理裁判憲法審查，獨立審判。</li>
+          <li><strong>考試院價值</strong>：獨立舉辦國家文官考試，避免政黨私相授受的分贓制度。</li>
+          <li><strong>監察院職責</strong>：糾正行政機關疏失、彈劾違法失職公務員，審計部審核總決算。</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="module-card">
+        <div class="module-icon-badge badge-emerald">📜</div>
+        <h3 class="module-title">單元三：生活法律守護與民法親屬平權</h3>
+        <p class="module-desc">法律如何化為溫柔的盾牌，守護家庭成員的實質平等與兒少權利。</p>
+        <ul class="module-list">
+          <li><strong>親屬三大分類</strong>：自然與法定血親、配偶、姻親（「親家」在法律上無親屬關係）。</li>
+          <li><strong>夫妻財產保障</strong>：法定財產制下，弱勢配偶享有剩餘財產差額分配請求權。</li>
+          <li><strong>兒少權利保障</strong>：《兒少法》優先考量兒童最佳利益，禁止虐待與不當對待。</li>
+          <li><strong>少年事件處理法</strong>：以輔導教育健全自我成長，重於單純刑罰報應。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Utility Dock (z-index: 400) -->
+  <div class="float-dock">
+    <button class="dock-btn" onclick="togglePanel('lottery')" title="班級抽籤器">🎲</button>
+    <button class="dock-btn" onclick="togglePanel('timer')" title="分組計時器">⏱️</button>
+    <button class="dock-btn" onclick="toggleDrawing()" title="黑板畫筆標註">🎨</button>
+  </div>
+
+  <!-- Panel: Lottery -->
+  <div class="float-panel" id="panel-lottery">
+    <div class="panel-header">
+      <h4>🎲 班級即時隨機抽籤器</h4>
+      <button class="panel-close" onclick="togglePanel('lottery')">✕</button>
+    </div>
+    <div class="lottery-display" id="lottery-num">--</div>
+    <button class="lottery-btn" onclick="drawLottery()">立即隨機抽籤 (1~35 號)</button>
+  </div>
+
+  <!-- Panel: Timer -->
+  <div class="float-panel" id="panel-timer">
+    <div class="panel-header">
+      <h4>⏱️ 課堂思辨倒數計時器</h4>
+      <button class="panel-close" onclick="togglePanel('timer')">✕</button>
+    </div>
+    <div class="timer-display" id="timer-text">05:00</div>
+    <div class="timer-presets">
+      <div class="timer-chip" onclick="setTimer(180)">3 分鐘</div>
+      <div class="timer-chip" onclick="setTimer(300)">5 分鐘</div>
+      <div class="timer-chip" onclick="setTimer(600)">10 分鐘</div>
+    </div>
+    <div class="timer-actions">
+      <button class="timer-btn start" id="timer-toggle-btn" onclick="toggleTimer()">開始</button>
+      <button class="timer-btn reset" onclick="resetTimer()">重設</button>
+    </div>
+  </div>
+
+  <!-- Blackboard Drawing Canvas Overlay (z-index: 450) -->
+  <canvas id="draw-canvas"></canvas>
+  <div class="draw-toolbar" id="draw-toolbar">
+    <span style="font-size:0.85rem;color:#94a3b8;font-weight:700;">黑板畫筆</span>
+    <div class="color-dot active" style="background:#f43f5e;" onclick="setPenColor('#f43f5e', this)"></div>
+    <div class="color-dot" style="background:#fbbf24;" onclick="setPenColor('#fbbf24', this)"></div>
+    <div class="color-dot" style="background:#10b981;" onclick="setPenColor('#10b981', this)"></div>
+    <div class="color-dot" style="background:#ffffff;" onclick="setPenColor('#ffffff', this)"></div>
+    <button class="tool-icon-btn" onclick="clearCanvas()" title="清除畫布">🗑️ 清除</button>
+    <button class="tool-icon-btn" onclick="toggleDrawing()" title="結束畫筆">✕ 關閉</button>
+  </div>
+
+  <!-- Teacher Mode Modal -->
+  <div class="modal-overlay" id="teacher-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>🔐 教師專用備課指引</h3>
+        <button class="panel-close" onclick="closeTeacherModal()">✕</button>
+      </div>
+
+      <div id="teacher-auth-box">
+        <p style="color:#cbd5e1;font-size:0.95rem;margin-top:10px;">請輸入教師模式切換密碼：</p>
+        <input type="password" id="teacher-pw" class="pw-input" placeholder="預設密碼：it2026">
+        <button class="pw-btn" onclick="unlockTeacherMode()">解鎖教學指引</button>
+        <span id="pw-error" style="color:#f43f5e;font-size:0.85rem;margin-left:12px;display:none;">密碼錯誤！</span>
+      </div>
+
+      <div id="teacher-content-box" style="display:none;margin-top:20px;">
+        <h4 style="color:#38bdf8;margin-bottom:8px;">📌 108 課綱核心素養對照：</h4>
+        <p style="font-size:0.9rem;color:#cbd5e1;line-height:1.7;">
+          ・<strong>社-U-B1 符號運用與溝通表達</strong>：能解讀五權架構圖與民法親屬關係，並於課堂有效表達立場。<br>
+          ・<strong>社-U-C2 人際關係與團隊合作</strong>：在小組價值思辨天秤中，傾聽不同政治與法律主張，凝聚共識。<br>
+          ・<strong>公-U-A3 規劃執行與創新應變</strong>：認識法律與政策救濟管道，具備實踐世界公民意識的能力。
+        </p>
+        <h4 style="color:#38bdf8;margin:16px 0 8px;">💡 課堂探究引導提問：</h4>
+        <ul style="padding-left:20px;font-size:0.9rem;color:#cbd5e1;line-height:1.7;">
+          <li>為什麼立法院行使彈劾是針對總統，而監察院彈劾是針對一般公務人員？這體現了什麼憲政考量？</li>
+          <li>如果現代民法親屬取消「擬制血親（收養）」，會對無依兒童的福祉造成什麼毀滅性打擊？</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="font-weight:700;color:#f1f5f9;margin-bottom:6px;">現代公民社會與法律經濟・教學駕駛艙</p>
+      <p>主講導師：顏老師 ｜ 國高中公民與社會科資訊科技融入教學平台</p>
+      <p style="margin-top:12px;font-size:0.85rem;">Powered by Antigravity & NotebookLM Skills Framework</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- Slide Deck Logic ---
+    const DECK_TOTAL = 15;
+    let deckCurrent = 1;
+
+    // Build thumbnails
+    const thumbsBar = document.getElementById('deck-thumbs-bar');
+    for (let i = 1; i <= DECK_TOTAL; i++) {
+      const pad = String(i).padStart(2, '0');
+      const div = document.createElement('div');
+      div.className = `player-thumb-item ${i === 1 ? 'active' : ''}`;
+      div.id = `dt-${i}`;
+      div.onclick = () => goDeck(i);
+      div.innerHTML = `<img src="assets/slides/slide_${pad}_thumb.webp" alt="Thumb ${i}" loading="lazy">`;
+      thumbsBar.appendChild(div);
+    }
+
+    function goDeck(n) {
+      if (n < 1 || n > DECK_TOTAL) return;
+      deckCurrent = n;
+      const pad = String(n).padStart(2, '0');
+      const imgPath = `assets/slides/slide_${pad}.webp`;
+      
+      document.getElementById('deck-current-img').src = imgPath;
+      document.getElementById('deck-counter').textContent = `${pad} / ${String(DECK_TOTAL).padStart(2, '0')}`;
+      
+      // Strict rule from SKILL.md: sync fullscreen slide if opened
+      const fs = document.getElementById('slide-fs');
+      if (fs && fs.classList.contains('show')) {
+        document.getElementById('slide-fs-img').src = imgPath;
+        document.getElementById('fs-counter').textContent = `${pad} / ${String(DECK_TOTAL).padStart(2, '0')}`;
+      }
+
+      document.querySelectorAll('.player-thumb-item').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`dt-${n}`);
+      if (activeEl) {
+        activeEl.classList.add('active');
+        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function deckNext() { if (deckCurrent < DECK_TOTAL) goDeck(deckCurrent + 1); }
+    function deckPrev() { if (deckCurrent > 1) goDeck(deckCurrent - 1); }
+
+    function openFullscreenSlide() {
+      const fs = document.getElementById('slide-fs');
+      fs.classList.add('show');
+      goDeck(deckCurrent);
+    }
+    function closeFullscreenSlide() {
+      document.getElementById('slide-fs').classList.remove('show');
+    }
+
+    // Keyboard navigation for fullscreen
+    window.addEventListener('keydown', (e) => {
+      const fs = document.getElementById('slide-fs');
+      if (fs.classList.contains('show')) {
+        if (e.key === 'ArrowRight' || e.key === ' ') deckNext();
+        else if (e.key === 'ArrowLeft') deckPrev();
+        else if (e.key === 'Escape') closeFullscreenSlide();
+      }
+    });
+
+    // --- Tab Switching ---
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.activity-pane').forEach((pane, i) => {
+        pane.classList.toggle('active', i === index);
+      });
+    }
+
+    // --- Activity A: Scale Logic ---
+    function voteScale(choice) {
+      const beam = document.getElementById('scale-beam');
+      const analysis = document.getElementById('scale-analysis');
+      const cardA = document.getElementById('choice-a');
+      const cardB = document.getElementById('choice-b');
+
+      if (choice === 'A') {
+        beam.style.transform = 'translateX(-50%) rotate(-14deg)';
+        cardA.classList.add('selected');
+        cardB.classList.remove('selected');
+        analysis.style.display = 'block';
+        analysis.innerHTML = `<strong>💡 顏老師觀點解析（支持階梯式成熟論）：</strong><br>
+        這個立場強調「公投對事」與「選舉對人」的風險差異。重大政策有完整的公聽會與正反方公報可供理性辯論；但總統與民代握有行政調度與實質修法大權，選出不適格者恐造成長達四年的憲政震盪，因此設立 20 歲門檻具憲法防衛實益。`;
+      } else {
+        beam.style.transform = 'translateX(-50%) rotate(14deg)';
+        cardB.classList.add('selected');
+        cardA.classList.remove('selected');
+        analysis.style.display = 'block';
+        analysis.innerHTML = `<strong>💡 顏老師觀點解析（支持權利義務一致論）：</strong><br>
+        這個立場奠基於「權責對等」的民主公義。既然 18 歲青年已被要求服兵役、納稅且在民法上獨立自主負全責，那麼把決定執政者權力排斥在外，實質上造成了「承擔完全義務，卻只享受閹割參政權」的世代不平等。`;
+      }
+    }
+
+    // --- Activity B: Powers Matching Game Logic ---
+    const MATCH_DATA = [
+      { text: "宣告法律違憲失效", target: "司法院" },
+      { text: "辦理高考與專職考選", target: "考試院" },
+      { text: "審核國家年度總決算", target: "監察院" },
+      { text: "審議法律修正案與預算", target: "立法院" },
+      { text: "規劃推動全國數位建設", target: "行政院" },
+      { text: "彈劾違法失職公務員", target: "監察院" },
+      { text: "向立法院提出覆議案", target: "行政院" },
+      { text: "審理公務員懲戒案件", target: "司法院" }
+    ];
+
+    let selectedMatch = null;
+    const poolContainer = document.getElementById('match-pool');
+
+    MATCH_DATA.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'match-item';
+      div.id = `match-${idx}`;
+      div.textContent = item.text;
+      div.onclick = () => selectItem(idx, div);
+      poolContainer.appendChild(div);
+    });
+
+    function selectItem(idx, el) {
+      document.querySelectorAll('.match-item').forEach(m => m.classList.remove('selected'));
+      selectedMatch = MATCH_DATA[idx];
+      selectedMatch.el = el;
+      el.classList.add('selected');
+    }
+
+    function dropToTarget(targetName) {
+      if (!selectedMatch) {
+        alert("請先點選上方一項任務事件！");
+        return;
+      }
+      if (selectedMatch.target === targetName) {
+        const slot = document.getElementById(`slot-${targetName}`);
+        const chip = document.createElement('div');
+        chip.className = 'dropped-chip';
+        chip.textContent = selectedMatch.text;
+        slot.appendChild(chip);
+
+        selectedMatch.el.classList.remove('selected');
+        selectedMatch.el.classList.add('matched');
+        selectedMatch = null;
+      } else {
+        alert(`❌ 配對錯誤！「${selectedMatch.text}」不是 ${targetName} 的職權，再思考一下！`);
+      }
+    }
+
+    // --- Activity C: Quiz Logic ---
+    const QUIZ_DATA = [
+      {
+        q: "1. 關於我國《國籍法》與身分之認定，下列何者敘述完全正確？",
+        opts: [
+          "A. 只要在台灣本島出生的嬰兒，自動取得中華民國國籍",
+          "B. 採以屬人主義為主、屬地主義為輔之折衷原則",
+          "C. 國民出生即具有公民投票權與總統選舉權",
+          "D. 必須年滿 18 歲方可被稱為「中華民國國民」"
+        ],
+        ans: 1,
+        expl: "我國國籍法以屬人主義為主（出生時父或母為中華民國國民即可），屬地主義為輔（如在境內出生無父母者）。滿18歲具公投權，20歲具選舉權。"
+      },
+      {
+        q: "2. 在校園中若發生同學間違反個人意願的言語性騷擾事件，主要適用下列哪一部法律保護？",
+        opts: [
+          "A. 性別平等工作法",
+          "B. 性騷擾防治法",
+          "C. 性別平等教育法",
+          "D. 勞動基準法"
+        ],
+        ans: 2,
+        expl: "《性別平等教育法》專門規範校園內的性侵害、性騷擾或性霸凌；工作場所為《性別平等工作法》，一般公共場所則為《性騷擾防治法》。"
+      },
+      {
+        q: "3. 依據孫中山先生的五權憲法架構，特別獨立出「考試院」的最核心初衷為何？",
+        opts: [
+          "A. 增加文官的社會地位",
+          "B. 獨立公正拔擢專業公務人才，避免政黨分贓與私相授受",
+          "C. 負責審查各機關預算編列",
+          "D. 裁決公務員違法涉貪之刑事責任"
+        ],
+        ans: 1,
+        expl: "考試權獨立的核心在於打破西方分贓制度（Spoils System），透過客觀公正的國家考試掄選人才，維護文官中立體系。"
+      },
+      {
+        q: "4. 法律上的「家庭與親屬」分類中，下列關於親屬關係之法律認定何者正確？",
+        opts: [
+          "A. 「親家」在民法上屬於血親的配偶，具親屬關係",
+          "B. 養父母與養子女屬於法定（擬制）血親，地位與自然血親完全相同",
+          "C. 夫妻在法律上屬於直系血親關係",
+          "D. 夫妻離婚時，婚前個人繼承所得之財產必須列入剩餘財產平分"
+        ],
+        ans: 1,
+        expl: "收養關係屬於法定（擬制）血親，法律地位等同自然血親。「親家」在民法上無親屬關係；夫妻互為「配偶」；婚前財產與繼承財產不納入剩餘財產分配請求權。"
+      }
+    ];
+
+    const quizBox = document.getElementById('quiz-container');
+    QUIZ_DATA.forEach((item, qIdx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-question-box';
+      qDiv.innerHTML = `
+        <div class="q-title">${item.q}</div>
+        <div class="q-options" id="q-opts-${qIdx}">
+          ${item.opts.map((opt, oIdx) => `
+            <div class="q-opt" onclick="checkQuiz(${qIdx}, ${oIdx})">${opt}</div>
+          `).join('')}
+        </div>
+        <div class="q-expl" id="q-expl-${qIdx}">💡 詳解：${item.expl}</div>
+      `;
+      quizBox.appendChild(qDiv);
+    });
+
+    function checkQuiz(qIdx, selectedOpt) {
+      const correctOpt = QUIZ_DATA[qIdx].ans;
+      const optsContainer = document.getElementById(`q-opts-${qIdx}`);
+      const opts = optsContainer.querySelectorAll('.q-opt');
+      
+      opts.forEach((opt, oIdx) => {
+        opt.style.pointerEvents = 'none';
+        if (oIdx === correctOpt) opt.classList.add('correct');
+        else if (oIdx === selectedOpt) opt.classList.add('wrong');
+      });
+
+      document.getElementById(`q-expl-${qIdx}`).style.display = 'block';
+    }
+
+    // --- Floating Panels Logic (Lottery & Timer) ---
+    function togglePanel(type) {
+      const panel = document.getElementById(`panel-${type}`);
+      panel.classList.toggle('show');
+    }
+
+    // Lottery
+    let lotteryRolling = false;
+    function drawLottery() {
+      if (lotteryRolling) return;
+      lotteryRolling = true;
+      const numEl = document.getElementById('lottery-num');
+      let count = 0;
+      const timer = setInterval(() => {
+        numEl.textContent = String(Math.floor(Math.random() * 35) + 1).padStart(2, '0');
+        count++;
+        if (count > 16) {
+          clearInterval(timer);
+          lotteryRolling = false;
+        }
+      }, 60);
+    }
+
+    // Timer
+    let timerSeconds = 300;
+    let timerInterval = null;
+    function updateTimerText() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-text').textContent = `${m}:${s}`;
+    }
+    function setTimer(secs) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-toggle-btn').textContent = '開始';
+      timerSeconds = secs;
+      updateTimerText();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '繼續';
+      } else {
+        btn.textContent = '暫停';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerText();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '開始';
+            alert("⏰ 時間到！討論時間結束！");
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-toggle-btn').textContent = '開始';
+      timerSeconds = 300;
+      updateTimerText();
+    }
+
+    // --- Blackboard Canvas Drawing Overlay (Strict touch rules) ---
+    const canvas = document.getElementById('draw-canvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let penColor = '#f43f5e';
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = penColor;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function toggleDrawing() {
+      canvas.classList.toggle('active');
+      document.getElementById('draw-toolbar').classList.toggle('active');
+      if (canvas.classList.contains('active')) {
+        resizeCanvas();
+      }
+    }
+
+    function setPenColor(color, el) {
+      penColor = color;
+      ctx.strokeStyle = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Touch & Mouse Drawing (touch uses passive: false per SKILL.md rule)
+    function startDraw(x, y) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    }
+    function moveDraw(x, y) {
+      if (!isDrawing) return;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    function stopDraw() { isDrawing = false; }
+
+    canvas.addEventListener('mousedown', (e) => startDraw(e.clientX, e.clientY));
+    canvas.addEventListener('mousemove', (e) => moveDraw(e.clientX, e.clientY));
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseleave', stopDraw);
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const t = e.touches[0];
+      startDraw(t.clientX, t.clientY);
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const t = e.touches[0];
+      moveDraw(t.clientX, t.clientY);
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', stopDraw);
+
+    // --- Teacher Mode Modal ---
+    function openTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('show');
+    }
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.remove('show');
+    }
+    function unlockTeacherMode() {
+      const pw = document.getElementById('teacher-pw').value;
+      if (pw === 'it2026') {
+        document.getElementById('teacher-auth-box').style.display = 'none';
+        document.getElementById('teacher-content-box').style.display = 'block';
+        document.getElementById('pw-error').style.display = 'none';
+      } else {
+        document.getElementById('pw-error').style.display = 'inline';
+      }
+    }
+  </script>
+</body>
+</html>
