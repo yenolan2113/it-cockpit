@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刑事法與人權保障｜學習評量期末報告（互動版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#3E3B38;--body:#5A544E;--paper:#F2EEE8;--paper2:#E4DDD3;--card:#FAF8F4;--sage:#C9D0C4;--sage-d:#566554;--rose:#D9C3BC;--rose-d:#7E5850;--blue:#CBD3D8;--ok:#E3E8DF;--bad:#F1E1DC}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2F2D2B;overflow:hidden;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:120px 128px 150px;background:var(--paper);color:var(--body);font-size:30px;line-height:1.5;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.slide.active{opacity:1;visibility:visible}
+.slide.alt{background:var(--paper2)}
+.slide.statement{background:var(--sage-d);color:#EEF0EA;justify-content:center}
+.slide p{margin:0}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--sage-d);margin:0 0 14px}
+.statement .eyebrow{color:#DDE3D8}
+h1,h2,.serif{font-family:'Noto Serif TC','PMingLiU',serif}
+h1{font-size:120px;line-height:1.15;color:var(--ink);margin:0}
+h2{font-size:64px;line-height:1.25;color:var(--ink);margin:0 0 40px}
+.statement h2{color:#F6F4EF}
+h3{font-size:30px;color:var(--ink);margin:0 0 8px}
+.small{font-size:24px}
+.lead{font-size:40px;color:var(--ink)}
+.big{font-family:'Noto Serif TC',serif;font-size:64px;line-height:1.15;color:var(--ink);font-weight:700;margin:6px 0 10px}
+.tag{font-size:24px;font-weight:700;color:var(--rose-d);letter-spacing:.08em;margin-bottom:6px}
+.card{background:var(--card);border-radius:20px;padding:30px 36px}
+.alt .card{background:#F6F3EE}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.fill{flex:1}
+.fill>.card{display:flex;flex-direction:column;justify-content:center}
+.note{font-size:24px;margin-top:22px}
+/* fragments */
+.frag{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.frag.shown{opacity:1;transform:none}
+/* cover */
+.deco{position:absolute;border-radius:0}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th{background:var(--sage);color:var(--ink);padding:16px 20px;border:2px solid var(--paper);text-align:center}
+td{background:var(--card);padding:16px 20px;border:2px solid var(--paper);text-align:center}
+td.l,th.l{text-align:left;color:var(--ink)}
+tr.total td{background:var(--rose);font-weight:700;color:var(--ink)}
+/* quiz */
+.stem{color:var(--ink);line-height:1.6;margin-bottom:24px!important}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.opts.col{grid-template-columns:1fr;gap:10px}
+.opt{font:inherit;font-size:30px;text-align:left;background:var(--card);color:var(--body);border:3px solid transparent;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{border-color:var(--line,#CFC6BA)}
+.opt.sel{border-color:var(--sage-d);background:#EEF1EB}
+.opt.right{background:var(--ok);border-color:var(--sage-d);color:var(--ink)}
+.opt.wrong{background:var(--bad);border-color:var(--rose-d)}
+.opt .mark{float:right;font-weight:700}
+.feedback{margin-top:22px;min-height:70px;border-radius:12px;padding:0 30px;display:flex;align-items:center;gap:20px;font-size:30px;color:var(--ink);background:transparent;transition:background .3s}
+.feedback.on{background:var(--ok);border-left:10px solid var(--sage-d)}
+.feedback.on.miss{background:var(--bad);border-left-color:var(--rose-d)}
+.btn{font:inherit;font-size:26px;font-weight:700;background:var(--sage-d);color:#F6F4EF;border:none;border-radius:999px;padding:12px 32px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--sage-d);border:3px solid var(--sage-d)}
+.btn.rose{background:var(--rose-d)}
+.btn:hover{filter:brightness(1.08)}
+.row{display:flex;gap:28px;align-items:center;background:var(--card);border-radius:16px;padding:24px 36px}
+.row h3{flex:none;width:300px;margin:0}
+.stack{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.num{flex:none;width:64px;height:64px;border-radius:50%;background:var(--rose);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+.fact{display:flex;gap:28px;align-items:flex-start;margin-bottom:22px}
+.fact p{padding-top:6px;color:var(--ink)}
+select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2px solid var(--sage);background:var(--card);color:var(--ink)}
+.verdict{font-family:'Noto Serif TC',serif;font-size:56px;font-weight:700;margin:14px 0 4px}
+.okc{color:var(--sage-d)}.noc{color:var(--rose-d)}
+.vote{display:flex;gap:16px;margin-top:18px}
+.timer{font-family:'Noto Serif TC',serif;font-size:200px;line-height:1;color:#F6F4EF;font-weight:700;letter-spacing:.04em}
+.draws{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.gcard{background:var(--card);border-radius:18px;padding:22px;text-align:center}
+.gcard .g{font-size:24px;font-weight:700;color:var(--rose-d)}
+.gcard .i{font-size:30px;color:var(--ink);font-weight:700;margin-top:8px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.gcard .r{font-size:26px;color:var(--sage-d);margin-top:6px;min-height:40px}
+.lvl{display:flex;gap:12px;flex-wrap:wrap}
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:6px;background:var(--rose);transition:width .35s;z-index:5}
+#hud{position:fixed;right:20px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:6;font-size:15px;color:#F3EFEA;background:rgba(62,59,56,.78);border-radius:12px;padding:6px 10px}
+#hud button{font:inherit;font-size:15px;background:rgba(255,255,255,.14);color:#F3EFEA;border:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+#hud button:hover{background:rgba(255,255,255,.26)}
+#menu{position:fixed;inset:0;background:rgba(40,38,36,.86);z-index:10;display:none;overflow:auto;padding:40px}
+#menu.open{display:block}
+#menu ol{max-width:900px;margin:0 auto;columns:2;gap:40px;color:#F3EFEA;font-size:18px;line-height:2}
+#menu a{color:#F3EFEA;text-decoration:none;cursor:pointer}
+#menu a:hover{text-decoration:underline}
+#hint{position:fixed;left:20px;bottom:18px;font-size:14px;color:#F3EFEA;background:rgba(62,59,56,.6);border-radius:10px;padding:6px 12px;z-index:6;transition:opacity 1s}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 cover -->
+<section class="slide" data-title="封面">
+  <div class="deco" style="left:1330px;top:120px;width:440px;height:440px;border-radius:50%;background:var(--sage)"></div>
+  <div class="deco" style="left:1210px;top:500px;width:380px;height:460px;background:var(--rose)"></div>
+  <div class="deco" style="left:1620px;top:640px;width:180px;height:180px;border-radius:24px;background:var(--blue)"></div>
+  <div style="width:1100px;flex:1;display:flex;flex-direction:column;justify-content:center;position:relative">
+    <p class="eyebrow">學習評量期末報告</p>
+    <h1>刑事法與人權保障</h1>
+    <p class="serif" style="font-size:40px;color:var(--rose-d);margin:30px 0 60px">國家追訴犯罪時，如何兼顧人權？</p>
+    <p class="small" style="line-height:1.7">高中一年級《公民與社會》第2冊第4章<br>組員：法碩三 郭庭讌、成教二 劉允恩</p>
+  </div>
+</section>
+
+<!-- 2 overview -->
+<section class="slide" data-title="評量設計概覽">
+  <p class="eyebrow">評量設計概覽</p>
+  <h2>為誰設計、評量什麼？</h2>
+  <div class="grid2 fill">
+    <div class="card"><p class="tag">對象</p><p class="lead">高中一年級學生（《公民與社會》第2冊授課班級）</p></div>
+    <div class="card"><p class="tag">範圍</p><p class="lead">第2冊第4章「刑事法與人權保障」，課本第73～102頁</p></div>
+    <div class="card"><p class="tag">評量時機</p><p class="lead">本章教完後的下一堂課，作為單元總結性評量</p></div>
+    <div class="card"><p class="tag">測驗目的</p><p class="lead">紙筆測驗檢核核心概念；非紙筆測驗整合三節內容，展現應用、綜合與評鑑能力</p></div>
+  </div>
+</section>
+
+<!-- 3 timing -->
+<section class="slide alt" data-title="時間與配分">
+  <p class="eyebrow">時間與配分</p>
+  <h2>一節課 50 分鐘，總分 100 分</h2>
+  <div style="display:flex;height:200px;border-radius:20px;overflow:hidden;margin-bottom:40px">
+    <div style="width:60%;background:var(--sage);padding:0 40px;display:flex;flex-direction:column;justify-content:center"><p class="small">紙筆測驗</p><p class="lead"><b>30 分鐘｜60 分</b></p></div>
+    <div style="width:40%;background:var(--rose);padding:0 40px;display:flex;flex-direction:column;justify-content:center"><p class="small">非紙筆測驗（小組統整任務）</p><p class="lead"><b>20 分鐘｜40 分</b></p></div>
+  </div>
+  <div class="grid4 fill">
+    <div class="card"><p class="tag">選擇題</p><p class="big">30 分</p><p>10 題（單選8、多選2）</p></div>
+    <div class="card"><p class="tag">配合題</p><p class="big">15 分</p><p>2 題，每格1.5分</p></div>
+    <div class="card"><p class="tag">簡答題</p><p class="big">15 分</p><p>3 題，每題5分</p></div>
+    <div class="card"><p class="tag">小組統整任務</p><p class="big">40 分</p><p>一案到底：小組宣判會議</p></div>
+  </div>
+</section>
+
+<!-- 4 blueprint -->
+<section class="slide" data-title="選擇題雙向細目表">
+  <p class="eyebrow">紙筆測驗｜選擇題</p>
+  <h2>選擇題雙向細目表</h2>
+  <table>
+    <tr><th class="l">教學內容 ／ 教學目標</th><th>知識</th><th>理解</th><th>應用</th><th>分析</th><th>綜合</th><th>評鑑</th><th>合計</th></tr>
+    <tr><td class="l">公Bi-Ⅴ-1：刑罰與犯罪成立要件</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>3</td></tr>
+    <tr><td class="l">公Bi-Ⅴ-2：罪刑法定主義</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td class="l">公Bi-Ⅴ-3：追訴處罰與權利保障</td><td>1</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>4</td></tr>
+    <tr><td class="l">公Bi-Ⅴ-4：事實認定與自由心證</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td class="l">公Bk-Ⅴ-1：少年刑事司法程序</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr class="total"><td class="l">合計題數</td><td>1</td><td>3</td><td>3</td><td>3</td><td>0</td><td>0</td><td>10</td></tr>
+  </table>
+  <p class="note">學習表現：公1a-Ⅴ-2、公1b-Ⅴ-1。綜合與評鑑層次改由非紙筆的小組統整任務評量。</p>
+</section>
+
+<!-- 5 levels -->
+<section class="slide alt" data-title="五個認知層次">
+  <p class="eyebrow">選擇題之「教學目標」</p>
+  <h2>五個認知層次的配置</h2>
+  <div class="grid5 fill">
+    <div class="card"><h3>知識</h3><p class="big">1 題</p><p>記得刑事訴訟的基本規定與用語，比例較低</p></div>
+    <div class="card"><h3>理解</h3><p class="big">3 題</p><p>理解刑罰理論與訴訟原則背後的意涵</p></div>
+    <div class="card"><h3>應用</h3><p class="big">3 題</p><p>把罪刑法定、阻卻違法、少年事件規定用到新情境</p></div>
+    <div class="card"><h3>分析</h3><p class="big">3 題</p><p>比較法律原則、拆解審判歷程並判斷</p></div>
+    <div class="card"><h3>綜合與評鑑</h3><p class="big">0 題</p><p>較適合實作，改由小組統整任務評量</p></div>
+  </div>
+</section>
+
+<!-- 6 q1 -->
+<section class="slide" data-title="選擇題示範 1：禁止類推適用">
+  <p class="eyebrow">選擇題示範 1｜應用・公Bi-Ⅴ-2｜點選你的答案</p>
+  <h2>法院牴觸了罪刑法定的哪一項原則？</h2>
+  <p class="stem">奇奇到某國旅遊時，於公車上利用手機向父母報平安。該國刑法規定：「在飛機、渡輪使用手機通訊者，處三百元以上，一千元以下罰金。」法院認為，公車與飛機、渡輪相同，皆為大眾交通運輸工具，因此科處奇奇罰金一千元。</p>
+  <div class="opts quiz" data-type="single" data-answer="D" data-explain="法院把規範「飛機、渡輪」的條文擴張到「公車」，屬於類推適用。">
+    <button class="opt" data-k="A">（A）禁止溯及既往</button><button class="opt" data-k="B">（B）禁止習慣法</button>
+    <button class="opt" data-k="C">（C）罪刑必須明確</button><button class="opt" data-k="D">（D）禁止類推適用</button>
+  </div>
+  <div class="feedback"></div>
+  <p class="note">題目來源：翰林雲端命題大師題庫原題，未經修改。</p>
+</section>
+
+<!-- 7 q6 -->
+<section class="slide alt" data-title="選擇題示範 2：江國慶冤案（多選）">
+  <p class="eyebrow">選擇題示範 2｜理解・公Bi-Ⅴ-3｜多選題：選好後按「送出」</p>
+  <h2>江國慶冤案：下列敘述哪些符合規範？</h2>
+  <p class="stem">當年調查單位對未涉案的江國慶刑求逼供，無視許姓士兵自承犯案的自白，迅速將江國慶槍決。依我國《刑事訴訟法》的相關規定：</p>
+  <div class="opts col quiz" data-type="multi" data-answer="BE" data-explain="自白不得作為有罪判決的唯一證據；被告享有緘默權。">
+    <button class="opt" data-k="A">（A）未經被告同意之夜間訊問所得之自白，若與事實相符，則可視為證據</button>
+    <button class="opt" data-k="B">（B）被告或共犯之自白，即使正確，亦不得作為有罪判決的唯一證據</button>
+    <button class="opt" data-k="C">（C）若情節重大且時間急迫，警方可自行決定是否監聽犯罪嫌疑人</button>
+    <button class="opt" data-k="D">（D）被告應積極主動舉證自己的不在場證明，以證明自己的清白</button>
+    <button class="opt" data-k="E">（E）被告於訊問時得保持緘默，無須違背自己之意思而為陳述</button>
+  </div>
+  <div class="feedback"><button class="btn submit">送出</button><span class="small">多選計分：全對3分｜錯1個選項1分｜錯2個以上或未作答0分</span></div>
+</section>
+
+<!-- 8 q10 -->
+<section class="slide" data-title="選擇題示範 3：國民法官">
+  <p class="eyebrow">選擇題示範 3｜知識・公Bi-Ⅴ-3｜點選你的答案</p>
+  <h2>國民法官：哪一項敘述正確？</h2>
+  <p class="stem">《國民法官法》正式上路，期望讓國民和職業法官共同參與刑事審判。凡國民年滿23歲、能聽說國語、沒有犯罪前科、學歷有高中職以上或具同等學力、在地方法院管轄區內居住4個月以上，都可能被隨機抽選為國民法官候選人。</p>
+  <div class="opts quiz" data-type="single" data-answer="A" data-explain="少年刑事案件與毒品案件不適用國民法官審判。">
+    <button class="opt" data-k="A">（A）不得參與審判少年刑事案件及毒品案件</button><button class="opt" data-k="B">（B）可以參與最重本刑10年以上有期徒刑之罪</button>
+    <button class="opt" data-k="C">（C）國民法官為旁聽者，不參與審判的表決</button><button class="opt" data-k="D">（D）國民法官將參與皆屬過失犯罪而發生死亡之案件</button>
+  </div>
+  <div class="feedback"></div>
+  <p class="note">題目來源：翰林雲端命題大師題庫，刪除需參照附圖的文字，經AI輔助修改。</p>
+</section>
+
+<!-- 9 matching -->
+<section class="slide alt" data-title="配合題：罪刑法定">
+  <p class="eyebrow">紙筆測驗｜配合題（每格1.5分）｜為每個原則選出情境</p>
+  <h2>罪刑法定：原則與情境配對</h2>
+  <table class="match" data-answer="35214">
+    <tr><th class="l" style="width:520px">原則</th><th class="l">情境</th></tr>
+    <tr><td class="l"><select></select>（A）罪刑明確性</td><td class="l">① 行為後才增訂的處罰規定，不能用來處罰先前的行為</td></tr>
+    <tr><td class="l"><select></select>（B）禁止類推適用</td><td class="l">② 不得因當地有「偷竊者需請戲班謝罪」的習俗，據此處罰</td></tr>
+    <tr><td class="l"><select></select>（C）禁止習慣法</td><td class="l">③《刑法》第10條明文定義何謂「重傷」</td></tr>
+    <tr><td class="l"><select></select>（D）禁止溯及既往</td><td class="l">④ 行為後法律修正，刑度變輕，法院適用新法</td></tr>
+    <tr><td class="l"><select></select>（E）從舊從輕</td><td class="l">⑤ 不得將騎車撞死狗比照「致人死傷」而論以肇事逃逸罪</td></tr>
+  </table>
+  <div class="feedback"><button class="btn check-match">對答案</button><button class="btn ghost reset-match">重來</button><span class="result"></span></div>
+</section>
+
+<!-- 10 short -->
+<section class="slide" data-title="簡答題">
+  <p class="eyebrow">紙筆測驗｜簡答題（每題5分）｜按下一步逐題出現，點卡片看參考答案</p>
+  <h2>三題簡答，用真實案件寫出理由</h2>
+  <div class="grid3 fill">
+    <div class="card frag flip"><p class="tag">理解・公Bi-Ⅴ-4</p><h3>KTV殺警案再審</h3><p>刑求取得的自白不能作為證據，依據哪一項原則？法官自由心證須遵守哪兩項法則？</p><p class="ans okc" style="margin-top:18px;font-weight:700;opacity:0;transition:opacity .3s">證據排除原則；論理法則、經驗法則</p></div>
+    <div class="card frag flip"><p class="tag">應用・公Bi-Ⅴ-3</p><h3>立委要求起訴前提供證據</h3><p>學者所指的是哪一項原則？從文中摘述它保障嫌疑人的兩項理由。</p><p class="ans okc" style="margin-top:18px;font-weight:700;opacity:0;transition:opacity .3s">偵查不公開；避免未審先判、保障名譽與隱私</p></div>
+    <div class="card frag flip"><p class="tag">分析・公Bi-Ⅴ-1</p><h3>太魯閣號出軌事故</h3><p>檢察官與家屬律師的認定差異屬於哪一個要件？說明故意與過失的差別。</p><p class="ans okc" style="margin-top:18px;font-weight:700;opacity:0;transition:opacity .3s">主觀構成要件（犯意）；故意與過失之別</p></div>
+  </div>
+</section>
+
+<!-- 11 task + timer -->
+<section class="slide statement" data-title="非紙筆測驗：小組宣判會議（計時器）">
+  <p class="eyebrow">非紙筆測驗｜40分・20分鐘</p>
+  <h2 style="font-size:96px;line-height:1.15;margin-bottom:24px">一案到底：小組宣判會議</h2>
+  <p class="lead" style="color:#EEF0EA;width:1500px;margin-bottom:40px">6組，每組5人，依角色討論10分鐘：前5分鐘各自填寫負責的欄位，後5分鐘由法官整合。</p>
+  <div style="display:flex;align-items:center;gap:48px">
+    <div class="timer" id="timer">10:00</div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <button class="btn" id="tStart" style="background:#EEF0EA;color:var(--sage-d)">開始計時</button>
+      <button class="btn ghost" id="tReset" style="color:#EEF0EA;border-color:#EEF0EA">重設 10:00</button>
+      <p class="small" id="tPhase" style="color:#DDE3D8">前5分鐘：各角色填寫自己的欄位</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 case -->
+<section class="slide" data-title="案件卡：慶生會之後">
+  <p class="eyebrow">案件卡｜按下一步逐點揭示</p>
+  <h2>慶生會之後</h2>
+  <p class="stem" style="margin-bottom:34px!important">17歲的高二生小安和20歲的大學生阿凱，參加朋友的慶生會時都喝了酒。散會後，兩人各自騎機車回家，小安還沒有考到駕照。</p>
+  <div class="fact frag"><div class="num">1</div><p>阿凱騎車經過路口時闖紅燈，撞倒正在過馬路的王太太，造成她手臂骨折，經治療後可以康復。路口監視器清楚拍下事故經過。</p></div>
+  <div class="fact frag"><div class="num">2</div><p>警察依規定對阿凱實施酒測，吐氣酒精濃度為每公升0.45毫克；小安在下一個路口被攔下，酒測值為每公升0.30毫克。</p></div>
+  <div class="fact frag"><div class="num">3</div><p>阿凱說：「我只喝兩杯，覺得自己很清醒，還能安全騎車，不算酒駕。」</p></div>
+  <div class="fact frag"><div class="num">4</div><p>警察想查出是誰拿酒給未成年的小安喝，把小安留在派出所問到凌晨三點，沒有告訴他可以保持沉默、可以找律師。小安在筆錄中說：「是阿凱一直勸我喝的。」</p></div>
+</section>
+
+<!-- 13 law -->
+<section class="slide alt" data-title="法律卡">
+  <p class="eyebrow">法律卡（每組一張）</p>
+  <h2>判斷時可以用的八個重點</h2>
+  <div class="grid4 fill">
+    <div class="card"><h3>酒駕罪</h3><p>吐氣酒精濃度達每公升0.25毫克即成立；致人重傷或死亡加重處罰</p></div>
+    <div class="card"><h3>罪刑明確性</h3><p>2013年增訂酒測數值標準；刑法第10條明定「重傷」</p></div>
+    <div class="card"><h3>犯罪成立三步驟</h3><p>構成要件該當性 → 違法性 → 有責性</p></div>
+    <div class="card"><h3>責任能力</h3><p>未滿14歲不罰；14至未滿18歲得減輕；18歲以上完全負責</p></div>
+    <div class="card"><h3>證據排除</h3><p>違法取得的證據不得作為判決依據</p></div>
+    <div class="card"><h3>被告的權利</h3><p>訊問時應告知權利；不得疲勞訊問，原則上不得夜間詢問</p></div>
+    <div class="card"><h3>被害人的權利</h3><p>告訴、修復式司法；補償金限死亡者遺屬、重傷及性侵害被害人</p></div>
+    <div class="card"><h3>少年事件</h3><p>由少年法院（庭）處理，少年調查官先調查，以保護處分為主</p></div>
+  </div>
+</section>
+
+<!-- 14 roles -->
+<section class="slide" data-title="角色任務">
+  <p class="eyebrow">角色任務</p>
+  <h2>每組五人，各自負責一個問題</h2>
+  <div class="stack">
+    <div class="row"><h3>法官（主持人）</h3><p>主持討論、整合意見，確認宣判提要卡三個部分都已完成</p></div>
+    <div class="row"><h3>檢察官</h3><p>依三步驟說明兩人為什麼成立酒駕罪，回應阿凱「覺得很清醒」</p></div>
+    <div class="row"><h3>辯護人</h3><p>判斷小安的筆錄能否作為證據；王太太的傷是否屬於「重傷」</p></div>
+    <div class="row"><h3>少年調查官</h3><p>兩人分別由哪個機關、依什麼程序處理，處遇有什麼不同</p></div>
+    <div class="row"><h3>人權觀察員</h3><p>小安被侵害哪些權利；王太太可主張哪些權利、能否申請補償金</p></div>
+  </div>
+</section>
+
+<!-- 15 evidence vote -->
+<section class="slide alt" data-title="你來判斷：三項證據">
+  <p class="eyebrow">現場互動｜先投票，再揭曉</p>
+  <h2>三項證據，哪些能作為判決依據？</h2>
+  <div class="grid3 fill">
+    <div class="card evi" data-ok="1"><h3>酒測紀錄</h3><p>警察到場後依規定對阿凱實施酒測</p><div class="vote"><button class="btn ghost" data-v="1">能用</button><button class="btn ghost" data-v="0">不能用</button></div><div class="res" style="display:none"><p class="verdict okc">能用</p><p>依法定程序取得</p></div></div>
+    <div class="card evi" data-ok="1"><h3>路口監視器</h3><p>清楚拍下阿凱闖紅燈撞人的經過</p><div class="vote"><button class="btn ghost" data-v="1">能用</button><button class="btn ghost" data-v="0">不能用</button></div><div class="res" style="display:none"><p class="verdict okc">能用</p><p>客觀記錄事故經過</p></div></div>
+    <div class="card evi" data-ok="0"><h3>小安的筆錄</h3><p>問到凌晨三點，未告知可保持沉默、可找律師</p><div class="vote"><button class="btn ghost" data-v="1">能用</button><button class="btn ghost" data-v="0">不能用</button></div><div class="res" style="display:none"><p class="verdict noc">不能用</p><p>疲勞訊問、未盡告知義務，屬違法取得的證據</p></div></div>
+  </div>
+  <p class="note">判斷依據：法律卡「證據排除」「被告的權利」</p>
+</section>
+
+<!-- 16 draw -->
+<section class="slide" data-title="抽籤宣判（抽籤器）">
+  <p class="eyebrow">抽籤宣判｜每個爭點各2組，發言人以角色籤抽出</p>
+  <h2>三個爭點，抽籤決定誰上臺</h2>
+  <div class="draws" id="draws"></div>
+  <div style="display:flex;gap:20px;margin-top:36px;align-items:center">
+    <button class="btn" id="drawIssue">抽爭點</button>
+    <button class="btn rose" id="drawSpeaker">抽發言人</button>
+    <button class="btn ghost" id="drawReset">重來</button>
+  </div>
+  <p class="note">流程：宣判1分鐘 → 另一組補充或提出不同意見30秒，三個爭點共約4.5分鐘；未上臺的爭點依提要卡評分。<br>延伸：若王太太因此死亡，阿凱的案件會改由哪一種法庭審判？</p>
+</section>
+
+<!-- 17 rubric -->
+<section class="slide alt" data-title="評分標準">
+  <p class="eyebrow">評分標準</p>
+  <h2>四個面向，各 10 分</h2>
+  <table style="font-size:30px">
+    <tr><th class="l" style="width:340px">評量面向</th><th style="width:340px">對應內容</th><th class="l">優異（9–10分）的表現</th></tr>
+    <tr><td class="l"><b>犯罪成立與罪刑法定</b></td><td>公Bi-Ⅴ-1、2</td><td class="l">依三步驟判斷兩人成立酒駕罪，以酒測數值回應阿凱；判斷骨折不屬重傷</td></tr>
+    <tr><td class="l"><b>證據與人權保障</b></td><td>公Bi-Ⅴ-3、4</td><td class="l">分別判斷三項證據，指出小安被侵害的權利、王太太的被害人權利與補償金</td></tr>
+    <tr><td class="l"><b>少年與成人程序</b></td><td>公Bk-Ⅴ-1、公Bi-Ⅴ-3</td><td class="l">區分少年法院與檢察官、地方法院，說明少年以保護處分為主的原因</td></tr>
+    <tr><td class="l"><b>合作、宣判與回應</b></td><td>公3c-Ⅴ-1、2、3</td><td class="l">每個角色都發言；發言人清楚說明全組判斷，並針對前一組具體回應</td></tr>
+  </table>
+  <p class="note">等級：優異 9–10 分｜良好 7–8 分｜合格 5–6 分｜待改進 1–4 分</p>
+</section>
+
+<!-- 18 sources -->
+<section class="slide" data-title="題目來源與 AI 輔助">
+  <p class="eyebrow">題目來源與 AI 輔助</p>
+  <h2>每一題都標明出處</h2>
+  <div class="grid3 fill">
+    <div class="card"><p class="tag">題庫原題</p><h3>翰林雲端命題大師</h3><p>選擇題第1、3、8、9題（第9題僅統一人名）</p></div>
+    <div class="card"><p class="tag">題庫改編</p><h3>題庫題目＋AI 輔助修改</h3><p>選擇題第2、4、5、6、7、10題：精簡題幹、改成多選、題組改單題、刪除附圖文字</p></div>
+    <div class="card"><p class="tag">AI 輔助出題</p><h3>AI 生成後人工檢核</h3><p>配合題2題、簡答題3題、案件卡與宣判提要卡</p></div>
+  </div>
+  <p class="note">所有經 AI 輔助的題目，皆依課本內容、學生程度與評量需求檢核題幹、選項、答案與認知層次。</p>
+</section>
+
+<!-- 19 closing -->
+<section class="slide alt" data-title="結語與工作分配">
+  <div class="deco" style="left:1500px;top:-120px;width:520px;height:520px;border-radius:50%;background:var(--sage)"></div>
+  <p class="eyebrow" style="position:relative">結語</p>
+  <h2 style="font-size:120px;line-height:1.15;position:relative">國家追訴犯罪時，<br>如何兼顧人權？</h2>
+  <p class="lead" style="margin-bottom:56px">紙筆測驗檢核概念，小組任務讓學生親自當一次法庭裡的判斷者。</p>
+  <div class="grid2">
+    <div class="card"><p class="tag">劉允恩</p><p>主題發想與討論、選擇題整理與撰寫雙向細目表</p></div>
+    <div class="card"><p class="tag">郭庭讌</p><p>主題發想與討論、配合題與簡答題撰寫、非紙筆測驗設計與評分標準</p></div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hint">← → 或空白鍵換頁｜M 目錄｜F 全螢幕</div>
+<div id="hud"><button id="prev">上一步</button><span id="count"></span><button id="next">下一步</button><button id="menuBtn">目錄</button><button id="fsBtn">全螢幕</button></div>
+<div id="menu"><ol id="menuList"></ol></div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  function frags(i) { return [...slides[i].querySelectorAll('.frag')]; }
+  function show(i, fromBack) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    frags(cur).forEach(f => f.classList.toggle('shown', !!fromBack));
+    document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
+    document.getElementById('bar').style.width = `${(cur + 1) / slides.length * 100}%`;
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function next() {
+    const hidden = frags(cur).find(f => !f.classList.contains('shown'));
+    if (hidden) hidden.classList.add('shown'); else if (cur < slides.length - 1) show(cur + 1);
+  }
+  function prev() {
+    const shown = frags(cur).filter(f => f.classList.contains('shown'));
+    if (shown.length) shown[shown.length - 1].classList.remove('shown'); else if (cur > 0) show(cur - 1, true);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'm') toggleMenu();
+    else if (e.key.toLowerCase() === 'f') toggleFs();
+    else if (e.key === 'Escape') menu.classList.remove('open');
+  });
+  // buttons should not steal Space/Enter for navigation focus
+  document.querySelectorAll('button').forEach(b => b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }));
+
+  // menu
+  const menu = document.getElementById('menu');
+  slides.forEach((s, k) => {
+    const li = document.createElement('li'); const a = document.createElement('a');
+    a.textContent = s.dataset.title; a.onclick = () => { show(k); menu.classList.remove('open'); };
+    li.appendChild(a); document.getElementById('menuList').appendChild(li);
+  });
+  function toggleMenu() { menu.classList.toggle('open'); }
+  menu.onclick = e => { if (e.target === menu) menu.classList.remove('open'); };
+  document.getElementById('menuBtn').onclick = toggleMenu;
+  function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  document.getElementById('fsBtn').onclick = toggleFs;
+
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(q => {
+    const fb = q.parentElement.querySelector('.feedback');
+    const ans = q.dataset.answer.split('');
+    const opts = [...q.querySelectorAll('.opt')];
+    let done = false;
+    function reveal(picked) {
+      done = true;
+      opts.forEach(o => {
+        const k = o.dataset.k, isAns = ans.includes(k), isPick = picked.includes(k);
+        o.classList.remove('sel');
+        if (isAns) { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="mark">正解</span>'); }
+        else if (isPick) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', '<span class="mark">誤選</span>'); }
+      });
+    }
+    function reset() {
+      done = false;
+      opts.forEach(o => { o.classList.remove('right', 'wrong', 'sel'); o.querySelector('.mark')?.remove(); });
+    }
+    if (q.dataset.type === 'single') {
+      opts.forEach(o => o.onclick = () => {
+        if (done) { reset(); fb.className = 'feedback'; fb.innerHTML = ''; return; }
+        const ok = o.dataset.k === ans[0];
+        reveal([o.dataset.k]);
+        fb.className = 'feedback on' + (ok ? '' : ' miss');
+        fb.innerHTML = `<b>${ok ? '答對了！' : '再想想：'}答案（${ans[0]}）</b><span>${q.dataset.explain}</span><span class="small" style="margin-left:auto">再點一次選項可重來</span>`;
+      });
+    } else {
+      opts.forEach(o => o.onclick = () => { if (!done) o.classList.toggle('sel'); });
+      const intro = fb.innerHTML;
+      const bind = () => fb.querySelector('.submit').onclick = () => {
+        const picked = opts.filter(o => o.classList.contains('sel')).map(o => o.dataset.k);
+        const errors = opts.filter(o => ans.includes(o.dataset.k) !== picked.includes(o.dataset.k)).length;
+        const score = picked.length === 0 ? 0 : errors === 0 ? 3 : errors === 1 ? 1 : 0;
+        reveal(picked);
+        fb.className = 'feedback on' + (score === 3 ? '' : ' miss');
+        fb.innerHTML = `<b>答案（${ans.join('）（')}）｜錯 ${errors} 個選項，得 ${score} 分</b><span class="small">${q.dataset.explain}</span><button class="btn ghost again" style="margin-left:auto">重來</button>`;
+        fb.querySelector('.again').onclick = () => { reset(); fb.className = 'feedback'; fb.innerHTML = intro; bind(); };
+      };
+      bind();
+    }
+  });
+
+  // matching
+  document.querySelectorAll('.match').forEach(t => {
+    const ans = t.dataset.answer.split('');
+    const sels = [...t.querySelectorAll('select')];
+    const circ = ['', '①', '②', '③', '④', '⑤'];
+    sels.forEach(s => { s.innerHTML = '<option value="">（　）</option>' + [1,2,3,4,5].map(n => `<option value="${n}">（${circ[n]}）</option>`).join(''); s.style.marginRight = '12px'; });
+    const fb = t.parentElement.querySelector('.feedback'), res = fb.querySelector('.result');
+    fb.querySelector('.check-match').onclick = () => {
+      let right = 0;
+      sels.forEach((s, i) => {
+        const ok = s.value === ans[i]; if (ok) right++;
+        s.parentElement.style.background = ok ? 'var(--ok)' : 'var(--bad)';
+        if (!ok) s.parentElement.title = '正解：' + circ[ans[i]];
+      });
+      fb.classList.add('on'); fb.classList.toggle('miss', right < 5);
+      res.innerHTML = `<b>答對 ${right} 格，得 ${right * 1.5} 分</b>　<span class="small">參考答案：（A）③（B）⑤（C）②（D）①（E）④</span>`;
+    };
+    fb.querySelector('.reset-match').onclick = () => {
+      sels.forEach(s => { s.value = ''; s.parentElement.style.background = ''; });
+      fb.classList.remove('on', 'miss'); res.innerHTML = '';
+    };
+  });
+
+  // short-answer flip
+  document.querySelectorAll('.flip').forEach(c => c.addEventListener('click', () => {
+    const a = c.querySelector('.ans'); a.style.opacity = a.style.opacity === '1' ? '0' : '1';
+  }));
+
+  // evidence vote
+  document.querySelectorAll('.evi').forEach(c => {
+    c.querySelectorAll('.vote button').forEach(b => b.onclick = () => {
+      c.querySelector('.vote').style.display = 'none';
+      c.querySelector('.res').style.display = 'block';
+      const right = b.dataset.v === c.dataset.ok;
+      c.style.outline = `4px solid ${right ? 'var(--sage-d)' : 'var(--rose-d)'}`;
+      c.querySelector('.res').insertAdjacentHTML('beforeend', `<p class="small" style="margin-top:10px">你選「${b.textContent}」：${right ? '判斷正確' : '再對照法律卡想想'}</p>`);
+    });
+  });
+
+  // timer
+  let left = 600, tick = null;
+  const tEl = document.getElementById('timer'), tBtn = document.getElementById('tStart'), tPhase = document.getElementById('tPhase');
+  function render() {
+    tEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+    tPhase.textContent = left === 0 ? '時間到！準備抽籤宣判' : left > 300 ? '前5分鐘：各角色填寫自己的欄位' : '後5分鐘：法官主持整合全組意見';
+  }
+  tBtn.onclick = () => {
+    if (tick) { clearInterval(tick); tick = null; tBtn.textContent = '繼續'; return; }
+    tBtn.textContent = '暫停';
+    tick = setInterval(() => { if (left > 0) { left--; render(); } if (left === 0) { clearInterval(tick); tick = null; tBtn.textContent = '開始計時'; } }, 1000);
+  };
+  document.getElementById('tReset').onclick = () => { clearInterval(tick); tick = null; left = 600; tBtn.textContent = '開始計時'; render(); };
+
+  // draws
+  const issues = ['犯罪是否成立', '證據與權利', '由誰、依什麼程序處理'];
+  const roles = ['法官', '檢察官', '辯護人', '少年調查官', '人權觀察員'];
+  const dEl = document.getElementById('draws');
+  function blank() { dEl.innerHTML = [1,2,3,4,5,6].map(g => `<div class="gcard"><div class="g">第 ${g} 組</div><div class="i">？</div><div class="r"></div></div>`).join(''); }
+  blank();
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  document.getElementById('drawIssue').onclick = () => {
+    const pool = shuffle([0,0,1,1,2,2]);
+    [...dEl.children].forEach((c, k) => c.querySelector('.i').textContent = `爭點${'一二三'[pool[k]]}\n${issues[pool[k]]}`);
+  };
+  document.getElementById('drawSpeaker').onclick = () => {
+    [...dEl.children].forEach(c => c.querySelector('.r').textContent = '發言：' + roles[Math.floor(Math.random() * roles.length)]);
+  };
+  document.getElementById('drawReset').onclick = blank;
+  dEl.style.whiteSpace = 'pre-line';
+
+  setTimeout(() => document.getElementById('hint').style.opacity = '0', 6000);
+  const start = parseInt(location.hash.slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
