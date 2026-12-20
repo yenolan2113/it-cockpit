@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>刑事法與人權保障｜學習評量期末報告（互動版）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#3E3B38;--body:#5A544E;--paper:#F2EEE8;--paper2:#E4DDD3;--card:#FAF8F4;--sage:#C9D0C4;--sage-d:#566554;--rose:#D9C3BC;--rose-d:#7E5850;--blue:#CBD3D8;--ok:#E3E8DF;--bad:#F1E1DC}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#2F2D2B;overflow:hidden;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif}
+html,body{margin:0;height:100%;background:#2F2D2B;overflow:hidden;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;-webkit-font-smoothing:antialiased}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
-.slide{position:absolute;inset:0;padding:120px 128px 150px;background:var(--paper);color:var(--body);font-size:30px;line-height:1.5;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.slide{position:absolute;inset:0;padding:96px 112px 120px;background:var(--paper);color:#4E4944;font-size:36px;line-height:1.5;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease}
 .slide.active{opacity:1;visibility:visible}
 .slide.alt{background:var(--paper2)}
 .slide.statement{background:var(--sage-d);color:#EEF0EA;justify-content:center}
 .slide p{margin:0}
-.eyebrow{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--sage-d);margin:0 0 14px}
+.eyebrow{font-size:28px;font-weight:700;letter-spacing:.12em;color:var(--sage-d);margin:0 0 14px}
 .statement .eyebrow{color:#DDE3D8}
-h1,h2,.serif{font-family:'Noto Serif TC','PMingLiU',serif}
+h1,h2,.serif{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-weight:900;letter-spacing:.02em}
 h1{font-size:120px;line-height:1.15;color:var(--ink);margin:0}
-h2{font-size:64px;line-height:1.25;color:var(--ink);margin:0 0 40px}
+h2{font-size:76px;line-height:1.2;color:var(--ink);margin:0 0 36px}
 .statement h2{color:#F6F4EF}
-h3{font-size:30px;color:var(--ink);margin:0 0 8px}
-.small{font-size:24px}
-.lead{font-size:40px;color:var(--ink)}
-.big{font-family:'Noto Serif TC',serif;font-size:64px;line-height:1.15;color:var(--ink);font-weight:700;margin:6px 0 10px}
-.tag{font-size:24px;font-weight:700;color:var(--rose-d);letter-spacing:.08em;margin-bottom:6px}
+h3{font-size:38px;color:var(--ink);margin:0 0 8px;font-weight:700}
+.small{font-size:30px}
+.lead{font-size:46px;line-height:1.45;color:var(--ink)}
+.big{font-family:'Noto Sans TC',sans-serif;font-size:80px;line-height:1.15;color:var(--ink);font-weight:700;margin:6px 0 10px}
+.tag{font-size:30px;font-weight:700;color:var(--rose-d);letter-spacing:.08em;margin-bottom:6px}
 .card{background:var(--card);border-radius:20px;padding:30px 36px}
 .alt .card{background:#F6F3EE}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
@@ -36,7 +36,7 @@ h3{font-size:30px;color:var(--ink);margin:0 0 8px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .fill{flex:1}
 .fill>.card{display:flex;flex-direction:column;justify-content:center}
-.note{font-size:24px;margin-top:22px}
+.note{font-size:30px;margin-top:20px}
 /* fragments */
 .frag{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
 .frag.shown{opacity:1;transform:none}
@@ -44,43 +44,45 @@ h3{font-size:30px;color:var(--ink);margin:0 0 8px}
 .deco{position:absolute;border-radius:0}
 /* tables */
 table{border-collapse:collapse;width:100%}
-th{background:var(--sage);color:var(--ink);padding:16px 20px;border:2px solid var(--paper);text-align:center}
-td{background:var(--card);padding:16px 20px;border:2px solid var(--paper);text-align:center}
+th{background:var(--sage);color:var(--ink);padding:14px 20px;font-size:36px;border:2px solid var(--paper);text-align:center}
+td{background:var(--card);padding:14px 20px;font-size:36px;border:2px solid var(--paper);text-align:center}
 td.l,th.l{text-align:left;color:var(--ink)}
 tr.total td{background:var(--rose);font-weight:700;color:var(--ink)}
 /* quiz */
 .stem{color:var(--ink);line-height:1.6;margin-bottom:24px!important}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
 .opts.col{grid-template-columns:1fr;gap:10px}
-.opt{font:inherit;font-size:30px;text-align:left;background:var(--card);color:var(--body);border:3px solid transparent;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
+.opt{font:inherit;font-size:36px;text-align:left;background:var(--card);color:var(--body);border:3px solid transparent;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
 .opt:hover{border-color:var(--line,#CFC6BA)}
 .opt.sel{border-color:var(--sage-d);background:#EEF1EB}
 .opt.right{background:var(--ok);border-color:var(--sage-d);color:var(--ink)}
 .opt.wrong{background:var(--bad);border-color:var(--rose-d)}
-.opt .mark{float:right;font-weight:700}
-.feedback{margin-top:22px;min-height:70px;border-radius:12px;padding:0 30px;display:flex;align-items:center;gap:20px;font-size:30px;color:var(--ink);background:transparent;transition:background .3s}
+.opt{position:relative}
+.opt.right,.opt.wrong{padding-right:110px}
+.opt .mark{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-weight:700;font-size:30px}
+.feedback{margin-top:20px;min-height:76px;border-radius:12px;padding:8px 30px;display:flex;align-items:center;gap:20px;font-size:34px;color:var(--ink);background:transparent;transition:background .3s}
 .feedback.on{background:var(--ok);border-left:10px solid var(--sage-d)}
 .feedback.on.miss{background:var(--bad);border-left-color:var(--rose-d)}
-.btn{font:inherit;font-size:26px;font-weight:700;background:var(--sage-d);color:#F6F4EF;border:none;border-radius:999px;padding:12px 32px;cursor:pointer}
+.btn{font:inherit;font-size:30px;font-weight:700;background:var(--sage-d);color:#F6F4EF;border:none;border-radius:999px;padding:12px 32px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--sage-d);border:3px solid var(--sage-d)}
 .btn.rose{background:var(--rose-d)}
 .btn:hover{filter:brightness(1.08)}
 .row{display:flex;gap:28px;align-items:center;background:var(--card);border-radius:16px;padding:24px 36px}
-.row h3{flex:none;width:300px;margin:0}
+.row h3{flex:none;width:340px;margin:0}
 .stack{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .num{flex:none;width:64px;height:64px;border-radius:50%;background:var(--rose);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
 .fact{display:flex;gap:28px;align-items:flex-start;margin-bottom:22px}
 .fact p{padding-top:6px;color:var(--ink)}
-select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2px solid var(--sage);background:var(--card);color:var(--ink)}
-.verdict{font-family:'Noto Serif TC',serif;font-size:56px;font-weight:700;margin:14px 0 4px}
+select{font:inherit;font-size:34px;padding:6px 12px;border-radius:10px;border:2px solid var(--sage);background:var(--card);color:var(--ink)}
+.verdict{font-family:'Noto Sans TC',sans-serif;font-size:64px;font-weight:700;margin:14px 0 4px}
 .okc{color:var(--sage-d)}.noc{color:var(--rose-d)}
 .vote{display:flex;gap:16px;margin-top:18px}
-.timer{font-family:'Noto Serif TC',serif;font-size:200px;line-height:1;color:#F6F4EF;font-weight:700;letter-spacing:.04em}
+.timer{font-family:'Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums;font-size:220px;line-height:1;color:#F6F4EF;font-weight:700;letter-spacing:.04em}
 .draws{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .gcard{background:var(--card);border-radius:18px;padding:22px;text-align:center}
-.gcard .g{font-size:24px;font-weight:700;color:var(--rose-d)}
-.gcard .i{font-size:30px;color:var(--ink);font-weight:700;margin-top:8px;min-height:90px;display:flex;align-items:center;justify-content:center}
-.gcard .r{font-size:26px;color:var(--sage-d);margin-top:6px;min-height:40px}
+.gcard .g{font-size:30px;font-weight:700;color:var(--rose-d)}
+.gcard .i{font-size:34px;color:var(--ink);font-weight:700;margin-top:8px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.gcard .r{font-size:30px;color:var(--sage-d);margin-top:6px;min-height:40px}
 .lvl{display:flex;gap:12px;flex-wrap:wrap}
 /* chrome */
 #bar{position:fixed;left:0;bottom:0;height:6px;background:var(--rose);transition:width .35s;z-index:5}
@@ -93,6 +95,9 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
 #menu a{color:#F3EFEA;text-decoration:none;cursor:pointer}
 #menu a:hover{text-decoration:underline}
 #hint{position:fixed;left:20px;bottom:18px;font-size:14px;color:#F3EFEA;background:rgba(62,59,56,.6);border-radius:10px;padding:6px 12px;z-index:6;transition:opacity 1s}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(47,45,43,.94);color:#F3EFEA;z-index:8;padding:22px 32px 70px;font-size:24px;line-height:1.8;display:none}
+#notes.open{display:block}
+#notes .nt{font-size:15px;letter-spacing:.1em;color:#C9D0C4;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -105,8 +110,8 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
   <div class="deco" style="left:1620px;top:640px;width:180px;height:180px;border-radius:24px;background:var(--blue)"></div>
   <div style="width:1100px;flex:1;display:flex;flex-direction:column;justify-content:center;position:relative">
     <p class="eyebrow">學習評量期末報告</p>
-    <h1>刑事法與人權保障</h1>
-    <p class="serif" style="font-size:40px;color:var(--rose-d);margin:30px 0 60px">國家追訴犯罪時，如何兼顧人權？</p>
+    <h1 style="font-size:132px">刑事法與人權保障</h1>
+    <p class="serif" style="font-size:50px;font-weight:700;color:var(--rose-d);margin:30px 0 60px">國家追訴犯罪時，如何兼顧人權？</p>
     <p class="small" style="line-height:1.7">高中一年級《公民與社會》第2冊第4章<br>組員：法碩三 郭庭讌、成教二 劉允恩</p>
   </div>
 </section>
@@ -132,10 +137,10 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
     <div style="width:40%;background:var(--rose);padding:0 40px;display:flex;flex-direction:column;justify-content:center"><p class="small">非紙筆測驗（小組統整任務）</p><p class="lead"><b>20 分鐘｜40 分</b></p></div>
   </div>
   <div class="grid4 fill">
-    <div class="card"><p class="tag">選擇題</p><p class="big">30 分</p><p>10 題（單選8、多選2）</p></div>
-    <div class="card"><p class="tag">配合題</p><p class="big">15 分</p><p>2 題，每格1.5分</p></div>
-    <div class="card"><p class="tag">簡答題</p><p class="big">15 分</p><p>3 題，每題5分</p></div>
-    <div class="card"><p class="tag">小組統整任務</p><p class="big">40 分</p><p>一案到底：小組宣判會議</p></div>
+    <div class="card"><p class="tag">選擇題</p><p class="big">30 分</p><p class="small">10 題（單選8、多選2）</p></div>
+    <div class="card"><p class="tag">配合題</p><p class="big">15 分</p><p class="small">2 題，每格1.5分</p></div>
+    <div class="card"><p class="tag">簡答題</p><p class="big">15 分</p><p class="small">3 題，每題5分</p></div>
+    <div class="card"><p class="tag">小組統整任務</p><p class="big">40 分</p><p class="small">一案到底：小組宣判會議</p></div>
   </div>
 </section>
 
@@ -319,12 +324,12 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
 <section class="slide alt" data-title="評分標準">
   <p class="eyebrow">評分標準</p>
   <h2>四個面向，各 10 分</h2>
-  <table style="font-size:30px">
-    <tr><th class="l" style="width:340px">評量面向</th><th style="width:340px">對應內容</th><th class="l">優異（9–10分）的表現</th></tr>
-    <tr><td class="l"><b>犯罪成立與罪刑法定</b></td><td>公Bi-Ⅴ-1、2</td><td class="l">依三步驟判斷兩人成立酒駕罪，以酒測數值回應阿凱；判斷骨折不屬重傷</td></tr>
-    <tr><td class="l"><b>證據與人權保障</b></td><td>公Bi-Ⅴ-3、4</td><td class="l">分別判斷三項證據，指出小安被侵害的權利、王太太的被害人權利與補償金</td></tr>
-    <tr><td class="l"><b>少年與成人程序</b></td><td>公Bk-Ⅴ-1、公Bi-Ⅴ-3</td><td class="l">區分少年法院與檢察官、地方法院，說明少年以保護處分為主的原因</td></tr>
-    <tr><td class="l"><b>合作、宣判與回應</b></td><td>公3c-Ⅴ-1、2、3</td><td class="l">每個角色都發言；發言人清楚說明全組判斷，並針對前一組具體回應</td></tr>
+  <table>
+    <tr><th class="l" style="width:400px">評量面向</th><th style="width:330px">對應內容</th><th class="l">優異（9–10分）的表現</th></tr>
+    <tr><td class="l"><b>犯罪成立與罪刑法定</b></td><td style="font-size:30px">公Bi-Ⅴ-1、2</td><td class="l">依三步驟判斷兩人成立酒駕罪，以酒測數值回應阿凱；判斷骨折不屬重傷</td></tr>
+    <tr><td class="l"><b>證據與人權保障</b></td><td style="font-size:30px">公Bi-Ⅴ-3、4</td><td class="l">分別判斷三項證據，指出小安被侵害的權利、王太太的被害人權利與補償金</td></tr>
+    <tr><td class="l"><b>少年與成人程序</b></td><td style="font-size:30px">公Bk-Ⅴ-1、公Bi-Ⅴ-3</td><td class="l">區分少年法院與檢察官、地方法院，說明少年以保護處分為主的原因</td></tr>
+    <tr><td class="l"><b>合作、宣判與回應</b></td><td style="font-size:30px">公3c-Ⅴ-1、2、3</td><td class="l">每個角色都發言；發言人清楚說明全組判斷，並針對前一組具體回應</td></tr>
   </table>
   <p class="note">等級：優異 9–10 分｜良好 7–8 分｜合格 5–6 分｜待改進 1–4 分</p>
 </section>
@@ -356,8 +361,9 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
 </div></div>
 
 <div id="bar"></div>
-<div id="hint">← → 或空白鍵換頁｜M 目錄｜F 全螢幕</div>
-<div id="hud"><button id="prev">上一步</button><span id="count"></span><button id="next">下一步</button><button id="menuBtn">目錄</button><button id="fsBtn">全螢幕</button></div>
+<div id="hint">← → 或空白鍵換頁｜N 講者稿｜M 目錄｜F 全螢幕</div>
+<div id="hud"><button id="prev">上一步</button><span id="count"></span><button id="next">下一步</button><button id="notesBtn">講者稿</button><button id="menuBtn">目錄</button><button id="fsBtn">全螢幕</button></div>
+<div id="notes"><div class="nt"></div><div class="nb"></div></div>
 <div id="menu"><ol id="menuList"></ol></div>
 
 <script>
@@ -365,6 +371,11 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
   const stage = document.getElementById('stage');
   const slides = [...document.querySelectorAll('.slide')];
   let cur = 0;
+  const NOTES = [["封面", "各位老師、同學好，我們是法碩三郭庭讌和成教二劉允恩。這次期末報告的主題是《公民與社會》第2冊第4章「刑事法與人權保障」。我們把整章濃縮成一個核心問題：國家追訴犯罪時，如何兼顧人權？接下來的評量設計，都圍繞這個問題展開。"], ["評量設計概覽", "先說明設計的基本條件。對象是高一學生，範圍是第4章，也就是課本第73到102頁。評量時機放在本章教完後的下一堂課，作為總結性評量。測驗目的分兩層：紙筆測驗檢核刑法原則、犯罪成立要件、刑事訴訟中的人權保障與少年事件等核心概念；非紙筆測驗則讓學生把三節課的內容整合到同一個案件，展現應用、綜合與評鑑的能力。"], ["時間與配分", "整份評量在一節課50分鐘內完成。紙筆測驗30分鐘、占60分；非紙筆的小組統整任務20分鐘、占40分。紙筆部分包含選擇題10題、30分，其中兩題是多選；配合題2題、15分，每格1.5分；簡答題3題、15分。把小組任務放進同一節課，是希望學生寫完紙筆題後，馬上把概念用在案件裡。"], ["選擇題雙向細目表", "這是選擇題的雙向細目表。縱軸是課綱的五個學習內容條目，橫軸是認知層次。公Bi-Ⅴ-3「追訴處罰與權利保障」題數最多，共4題，因為這個條目內容最豐富，涵蓋無罪推定、審級制度、自白的證據力，以及國民法官的參審範圍。綜合與評鑑兩欄是0題，這部分我們刻意留給小組任務來評量。"], ["五個認知層次", "換個角度看認知層次。知識題只有1題，因為課綱提醒評量不要流於零碎的知識記憶。理解、應用、分析各3題，重點放在學生能不能說明原則背後的意涵、把規定用到新情境，以及拆解審判歷程。綜合與評鑑則改由實作任務呈現。"], ["選擇題示範 1：禁止類推適用", "接著看三題示範題。第一題請大家一起作答：奇奇在公車上講手機，法院卻用處罰飛機、渡輪的條文來處罰他。（請同學點選答案。）答案是D，禁止類推適用：法院把條文擴張到法律沒有寫的「公車」，就是類推適用。這題屬於應用層次，是翰林雲端命題大師題庫的原題。"], ["選擇題示範 2：江國慶冤案（多選）", "第二題是多選題，以江國慶冤案為情境。（請同學選好後按「送出」。）正確答案是B和E：自白即使正確，也不能作為有罪判決的唯一證據；被告享有緘默權。多選題的計分是全對3分、錯一個選項1分、錯兩個以上0分。這題原本是單選題，我們用AI輔助精簡題幹，並新增E選項改成多選。"], ["選擇題示範 3：國民法官", "第三題是國民法官。答案是A，少年刑事案件和毒品案件不適用國民法官審判。B錯在國民法官審理的是「最輕本刑」10年以上的案件；C錯在國民法官會參與表決；D錯在審理的是故意犯罪致死，而不是過失。這題也和小組任務的延伸題互相呼應。"], ["配合題：罪刑法定", "配合題檢核罪刑法定的四個子原則和從舊從輕原則。這幾個名稱很像，學生常混淆，所以我們把課本中各原則的例子打散，讓學生配對。（可請同學現場作答，再按「對答案」。）參考答案是A③、B⑤、C②、D①、E④。另一題配合題則讓學生區分阻卻違法事由與限制責任能力。"], ["簡答題", "簡答題共三題，都用真實案件，要求學生寫出理由。（按下一步逐題出現，點卡片可顯示參考答案。）第一題是KTV殺警案再審，檢核證據排除原則與自由心證的界限；第二題是立委要求起訴前提供證據，檢核偵查不公開原則；第三題是太魯閣號事故，讓學生分析檢察官與家屬律師的差異在主觀構成要件，也就是故意與過失。三題分別對應理解、應用、分析。"], ["非紙筆測驗：小組宣判會議", "接下來是非紙筆測驗「一案到底：小組宣判會議」。全班分成6組、每組5人，各自扮演一個角色。案件卡和法律卡在前一節課先發下預讀，當天討論10分鐘：前5分鐘各角色填寫自己負責的欄位，後5分鐘由法官整合全組意見。這一頁的計時器可以直接在課堂上使用。"], ["案件卡：慶生會之後", "這是案件卡「慶生會之後」。17歲的小安和20歲的阿凱都喝了酒騎車。（逐點揭示。）第一，阿凱闖紅燈撞傷王太太，手臂骨折但可以康復；第二，兩人的酒測值都超過標準；第三，阿凱說自己很清醒；第四，警察把小安問到凌晨三點，也沒有告知權利。每一個細節，都對應一個學生要判斷的爭點。"], ["法律卡", "為了讓學生判斷時有依據，每組會拿到一張法律卡，整理了八個重點：酒駕罪、罪刑明確性、犯罪成立三步驟、責任能力、證據排除、被告與被害人的權利，以及少年事件。每一點都附課本頁碼，學生要做的是把規定套用到案件，而不是背誦。"], ["角色任務", "每組五個角色各有負責的問題。法官主持並整合意見；檢察官用三步驟說明兩人為什麼成立酒駕罪；辯護人判斷小安的筆錄能不能當證據，以及王太太的傷算不算重傷；少年調查官說明兩人的處理機關和程序差異；人權觀察員則關注小安和王太太雙方的權利。"], ["你來判斷：三項證據", "我們用一個現場互動，示範學生要怎麼判斷。（請全班先投票，再按按鈕揭曉。）酒測紀錄依規定實施，能用；監視器客觀記錄事故經過，能用；小安的筆錄是問到凌晨三點、沒有告知權利而取得的，屬於違法取得的證據，不能作為判決依據。這正是宣判提要卡第二部分「證據與權利」要寫的內容。"], ["抽籤宣判（抽籤器）", "討論結束後進行抽籤宣判。先抽爭點，每個爭點分給兩組；再用角色籤抽出各組的發言人。（按「抽爭點」「抽發言人」示範。）同一爭點先由一組宣判1分鐘，另一組再用30秒補充或提出不同意見。因為發言人是抽出來的，每位組員都必須理解全組的判斷。"], ["評分標準", "評分標準分成四個面向，各10分：犯罪成立與罪刑法定、證據與人權保障、少年與成人程序，以及合作、宣判與回應。每個面向分優異、良好、合格、待改進四個等級，畫面上列的是優異等級的表現。前三個面向對應課綱的學習內容，最後一個對應合作與表達的學習表現。"], ["題目來源與 AI 輔助", "關於題目來源，我們每一題都標明出處。選擇題第1、3、8、9題是翰林雲端命題大師的原題；第2、4、5、6、7、10題取自題庫，再經AI輔助修改；配合題、簡答題和案件卡則由AI輔助出題。所有經AI處理的題目，我們都依課本內容和學生程度逐一檢核。"], ["結語與工作分配", "最後回到我們的核心問題：國家追訴犯罪時，如何兼顧人權？紙筆測驗幫助我們確認學生掌握了概念，小組任務則讓學生親自站在法庭裡做判斷。工作分配上，劉允恩負責選擇題整理與雙向細目表，郭庭讌負責配合題、簡答題撰寫與非紙筆測驗設計。我們的報告到這裡，謝謝大家，歡迎提問。"]];
+  const notesEl = document.getElementById('notes');
+  function renderNotes() { notesEl.querySelector('.nt').textContent = `講者稿｜第 ${cur + 1} 頁　${NOTES[cur][0]}`; notesEl.querySelector('.nb').textContent = NOTES[cur][1]; }
+  function toggleNotes() { notesEl.classList.toggle('open'); renderNotes(); }
+  document.getElementById('notesBtn').onclick = toggleNotes;
 
   function fit() {
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -380,6 +391,7 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
     document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
     document.getElementById('bar').style.width = `${(cur + 1) / slides.length * 100}%`;
     history.replaceState(null, '', '#' + (cur + 1));
+    renderNotes();
   }
   function next() {
     const hidden = frags(cur).find(f => !f.classList.contains('shown'));
@@ -399,6 +411,7 @@ select{font:inherit;font-size:28px;padding:6px 12px;border-radius:10px;border:2p
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key.toLowerCase() === 'm') toggleMenu();
     else if (e.key.toLowerCase() === 'f') toggleFs();
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
     else if (e.key === 'Escape') menu.classList.remove('open');
   });
   // buttons should not steal Space/Enter for navigation focus
